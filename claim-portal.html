@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng bồi thường trực tuyến — PVI GoTrip</title>
+  <meta name="description" content="Cổng khai báo và theo dõi hồ sơ bồi thường trực tuyến cho sản phẩm Bảo hiểm du lịch quốc tế PVI GoTrip." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./claim-portal.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <div class="portal-brand">
+        <a class="portal-brand-link" href="./index.html" title="Về trang giới thiệu PVI GoTrip">
+          <img class="portal-logo-pvi" src="./assets/pvi-logo.svg" alt="Bảo hiểm PVI" />
+        </a>
+        <span class="portal-brand-sep" id="brand-sep" aria-hidden="true"></span>
+        <span class="portal-product-pill" id="brand-pill">Cổng bồi thường · PVI GoTrip</span>
+      </div>
+
+      <!-- Authenticated Navigation Tabs (Desktop) -->
+      <nav id="portal-nav-desktop" class="portal-nav-tabs is-hidden" aria-label="Điều hướng cổng bồi thường">
+        <button type="button" class="portal-nav-btn" data-nav="policies">
+          <span>Bảo hiểm của tôi</span>
+          <span class="portal-count-badge" id="nav-policies-count">0</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-nav="claims">
+          <span>Các yêu cầu bồi thường</span>
+          <span class="portal-count-badge" id="nav-claims-count">0</span>
+        </button>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="portal-header-actions" id="header-actions-auth">
+        <a class="back-site-link" href="./index.html" title="Quay lại trang sản phẩm PVI GoTrip">
+          &larr; <span>Trang sản phẩm</span>
+        </a>
+        <span class="lang-chip" aria-label="Ngôn ngữ">Tiếng Việt &#9662;</span>
+      </div>
+
+      <div class="portal-header-actions is-hidden" id="header-actions-user">
+        <a class="back-site-link" href="./index.html" title="Quay lại trang sản phẩm PVI GoTrip">
+          &larr; <span>Trang sản phẩm</span>
+        </a>
+        <button type="button" class="icon-btn" data-action="open-support" title="Tổng đài & hỗ trợ" aria-label="Tổng đài và hỗ trợ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="open-notifs" title="Thông báo" aria-label="Thông báo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="icon-dot" id="notif-dot"></span>
+        </button>
+        <button type="button" class="user-pill-btn" data-action="open-account" aria-label="Tài khoản">
+          <span class="user-avatar" id="user-avatar">MA</span>
+          <span class="user-pill-name" id="user-pill-name">minhanh@email.com</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Authenticated Mobile Nav Bar -->
+    <nav id="portal-nav-mobile" class="portal-mobile-nav is-hidden" aria-label="Điều hướng di động">
+      <button type="button" class="portal-nav-btn" style="flex:1;justify-content:center" data-nav="policies">
+        <span>Bảo hiểm của tôi</span>
+      </button>
+      <button type="button" class="portal-nav-btn" style="flex:1;justify-content:center" data-nav="claims">
+        <span>Các yêu cầu bồi thường</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Dynamic Root -->
+  <div id="portal-root"></div>
+
+  <!-- Reusable Modal Container -->
+  <div id="portal-modal" class="portal-modal-bg is-hidden" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+    <div class="portal-modal-card" id="portal-modal-content"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="portal-toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <datalist id="vn-banks-list">
+    <option value="Vietcombank (Ngân hàng TMCP Ngoại thương Việt Nam)"></option>
+    <option value="Techcombank (Ngân hàng TMCP Kỹ thương Việt Nam)"></option>
+    <option value="BIDV (Ngân hàng TMCP Đầu tư và Phát triển Việt Nam)"></option>
+    <option value="VietinBank (Ngân hàng TMCP Công thương Việt Nam)"></option>
+    <option value="MB Bank (Ngân hàng TMCP Quân đội)"></option>
+    <option value="ACB (Ngân hàng TMCP Á Châu)"></option>
+    <option value="VPBank (Ngân hàng TMCP Việt Nam Thịnh Vượng)"></option>
+    <option value="TPBank (Ngân hàng TMCP Tiên Phong)"></option>
+    <option value="Sacombank (Ngân hàng TMCP Sài Gòn Thương Tín)"></option>
+    <option value="VIB (Ngân hàng TMCP Quốc tế Việt Nam)"></option>
+    <option value="HDBank (Ngân hàng TMCP Phát triển TP.HCM)"></option>
+    <option value="Agribank (Ngân hàng Nông nghiệp và Phát triển Nông thôn)"></option>
+    <option value="Shinhan Bank Vietnam"></option>
+    <option value="HSBC Vietnam"></option>
+  </datalist>
+
+  <script src="./claim-portal.js"></script>
+</body>
+</html>

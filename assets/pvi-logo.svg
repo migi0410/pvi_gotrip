@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 84" width="232" height="84" role="img" aria-label="PVI Insurance">
+  <!-- PVI Iconic Open-Right 5-Pointed Red Star -->
+  <path
+    d="M 55.5 48.5 L 60.2 67.2 C 60.9 70.0 57.9 72.2 55.4 70.7 L 39.0 60.8 L 22.6 70.7 C 20.1 72.2 17.1 70.0 17.8 67.2 L 22.2 48.6 L 7.7 36.1 C 5.5 34.2 6.7 30.6 9.6 30.4 L 28.6 28.8 L 36.0 11.2 C 37.1 8.5 40.9 8.5 42.0 11.2 L 49.4 28.8 L 69.5 30.5"
+    fill="none"
+    stroke="#e11d25"
+    stroke-width="9.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- PVI Wordmark -->
+  <g fill="#15397f">
+    <!-- Stylized P -->
+    <path d="M 82 19 L 116 19 C 127.5 19 134 24.6 134 32.8 C 134 41.0 127.5 46.6 116 46.6 L 93 46.6 L 93 53.5 L 82 53.5 L 82 37.8 L 114.6 37.8 C 119.6 37.8 122.6 35.9 122.6 32.8 C 122.6 29.7 119.6 27.8 114.6 27.8 L 82 27.8 Z" />
+    <!-- V -->
+    <path d="M 139 19 L 151.2 19 L 164.5 44.2 L 177.8 19 L 190 19 L 170.6 53.5 L 158.4 53.5 Z" />
+    <!-- I -->
+    <rect x="197" y="19" width="11.5" height="34.5" rx="1" />
+  </g>
+  <!-- INSURANCE Subtext -->
+  <text
+    x="82"
+    y="74"
+    fill="#15397f"
+    font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif"
+    font-size="14.5"
+    font-weight="700"
+    letter-spacing="1.8"
+    textLength="126.5"
+    lengthAdjust="spacingAndGlyphs"
+  >INSURANCE</text>
+</svg>

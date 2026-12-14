@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 10 192 92" width="192" height="92" role="img" aria-label="Hong Ngoc Ha Travel">
+  <defs>
+    <clipPath id="hnh-sun-clip">
+      <rect x="74" y="8" width="80" height="44" />
+    </clipPath>
+  </defs>
+  <!-- Rising Red Sun -->
+  <circle cx="114" cy="40" r="24" fill="#df1e26" clip-path="url(#hnh-sun-clip)" />
+  <!-- White Separator Arcs -->
+  <path
+    d="M 42 54 C 66 40, 88 38, 114 48 C 134 56, 150 61, 165 59"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.92"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <!-- Right Sweeping Navy Wing -->
+  <path
+    d="M 111 47 C 133 36, 159 38, 181 51 C 167 59, 149 62, 132 58 C 124 56, 117 51, 111 47 Z"
+    fill="#183b84"
+  />
+  <!-- Left Sweeping Navy Wave/Wing -->
+  <path
+    d="M 45 52 C 67 39, 92 40, 116 51 C 132 58, 146 61, 162 60 C 142 69, 115 70, 91 61 C 74 55, 59 53, 45 52 Z"
+    fill="#143273"
+  />
+  <!-- Brand Title -->
+  <text
+    x="114"
+    y="85"
+    text-anchor="middle"
+    fill="#15397f"
+    font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif"
+    font-size="14.6"
+    font-weight="700"
+    letter-spacing="0.45"
+  >HONG NGOC HA TRAVEL</text>
+  <!-- Brand Tagline -->
+  <text
+    x="114"
+    y="97.5"
+    text-anchor="middle"
+    fill="#2d508d"
+    font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif"
+    font-size="6.45"
+    font-weight="600"
+    letter-spacing="0.55"
+  >HƯỚNG ĐẾN NHỮNG HÀNH TRÌNH QUÝ GIÁ</text>
+</svg>
