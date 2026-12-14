@@ -21,7 +21,7 @@ window.GOTRIP_CONFIG = {
   // Tài liệu PDF Quy tắc bảo hiểm
   pdfUrl: './assets/Quy-tac-bao-hiem-PVI-GoTrip.pdf',
   pdfFileName: 'Quy-tac-bao-hiem-PVI-GoTrip.pdf',
-  pdfReady: false, // Đổi thành true sau khi copy file PDF vào thư mục ./assets/
+  pdfReady: true,
 
   // Ảnh máy bay nền: dùng ảnh gốc từ PVI nếu có mạng, tự chuyển sang ./assets/plane.svg khi offline
   planeImageUrl: 'https://www.pvi.com.vn/baohiemflycare/assets/plane.png',
