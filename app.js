@@ -1,6 +1,6 @@
 /**
  * Ứng dụng giao diện tương tác cho trang Bảo hiểm du lịch quốc tế PVI GoTrip
- * Thuần Vanilla JS — mở trực tiếp bằng file:// hoặc deploy static lên pvi.com.vn
+ * Thuần Vanilla JS — kiến trúc tab panel có cache (lazy-mount), tối ưu hiệu năng
  */
 
 (function () {
@@ -11,16 +11,13 @@
 
   const state = {
     sectionId: 'tong-quan',
-    benefitTab: 'chinh',     // 'chinh' | 'mo-rong' | 'bo-sung' | 'bang-han-muc'
+    benefitTab: 'chinh',        // 'chinh' | 'mo-rong' | 'bo-sung'
     eligibilityTab: 'doi-tuong', // 'doi-tuong' | 'dinh-nghia' | 'hoan-phi'
-    claimTab: 'cac-buoc',    // 'cac-buoc' | 'chung-tu' | 'trang-thai'
-    exclTab: 'chung',        // 'chung' | 'bo-sung'
+    claimTab: 'cac-buoc',       // 'cac-buoc' | 'chung-tu'
+    exclTab: 'chung',           // 'chung' | 'bo-sung'
     faqTab: 'dieu-kien',
-    claimStepIdx: 0,
-    claimStatusIdx: 0,
     docCategory: 'all',
     checkedDocs: new Set(),
-    expandedBenefits: new Set(),
     openFaqKey: null,
     defQuery: ''
   };
@@ -36,7 +33,6 @@
     check: '<path d="M20 6 9 17l-5-5"/>',
     'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
     'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-    'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
@@ -90,26 +86,27 @@
       .toLowerCase();
   }
 
-  /* Pre-normalize definitions once at startup for zero-jank instant filtering */
+  /* Pre-normalize definitions once at startup for instant search */
   const DEF_INDEX = DATA.definitions.map((entry) => ({
     entry,
     haystack: `${entry[0]} ${normalizeVi(entry[2])} ${normalizeVi(entry[3])}`
   }));
 
   /* ========================================================================
-     DOM Refs & Nav (mounted once; only classes & transform mutate)
+     DOM Refs & Cached Tab Panes
      ======================================================================== */
   const navDesktopEl = document.getElementById('nav-desktop');
   const navCompactEl = document.getElementById('nav-compact');
   const navProgressEl = document.getElementById('nav-progress');
-  const headerCtaWrapEl = document.getElementById('header-cta-wrap');
   const deckMainEl = document.getElementById('deck-main');
   const planeImgEl = document.getElementById('plane-img');
-  const pdfModalEl = document.getElementById('pdf-modal');
 
-  function isExternalUrl(url) {
-    return /^https?:\/\//i.test(String(url || '').trim());
-  }
+  const subtabBarCache = new Map();
+  const paneCache = new Map();
+  let heroEl = null;
+  let panelShellEl = null;
+  let activeSubtabBarEl = null;
+  let activePaneEl = null;
 
   function initStaticAssets() {
     if (planeImgEl) {
@@ -119,16 +116,6 @@
         planeImgEl.dataset.fallbackApplied = '1';
         planeImgEl.src = CONFIG.planeFallbackUrl;
       });
-    }
-
-    if (headerCtaWrapEl) {
-      if (CONFIG.claimPortalUrl) {
-        const ext = isExternalUrl(CONFIG.claimPortalUrl);
-        const targetAttr = ext ? ' target="_blank" rel="noopener"' : '';
-        headerCtaWrapEl.innerHTML = `<a class="header-cta" href="${escapeHtml(CONFIG.claimPortalUrl)}"${targetAttr}>${escapeHtml(CONFIG.claimPortalLabel)}</a>`;
-      } else {
-        headerCtaWrapEl.innerHTML = `<button type="button" class="header-cta" data-goto="boi-thuong">${escapeHtml(CONFIG.claimPortalLabel)}</button>`;
-      }
     }
 
     navDesktopEl.innerHTML = DATA.nav
@@ -170,13 +157,6 @@
       }
     }
   }
-
-  const subtabBarCache = new Map();
-  const paneCache = new Map();
-  let heroEl = null;
-  let panelShellEl = null;
-  let activeSubtabBarEl = null;
-  let activePaneEl = null;
 
   function getActiveSubtabKey(sectionId) {
     switch (sectionId) {
@@ -296,10 +276,6 @@
      Section 00: Hero (Tổng quan)
      ======================================================================== */
   function renderHero() {
-    const pdfAction = CONFIG.pdfReady
-      ? `<a class="btn-pill btn-red" href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">${icon('download', 16, 2)}<span>Tải Quy tắc bảo hiểm PDF</span></a>`
-      : `<button type="button" class="btn-pill btn-red" data-action="open-pdf-modal"><span>Tải Quy tắc bảo hiểm PDF</span></button>`;
-
     return `
       <section class="hero-stage" aria-label="Tổng quan PVI GoTrip">
         <h1 class="hero-title">
@@ -324,165 +300,52 @@
         </div>
         <div class="hero-actions">
           <button type="button" class="btn-pill btn-white" data-goto="quyen-loi">Xem quyền lợi bảo hiểm</button>
-          ${pdfAction}
+          <a class="btn-pill btn-red" href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">${icon('download', 16, 2)}<span>Tải Quy tắc bảo hiểm PDF</span></a>
         </div>
-        <div class="hero-meta-note">Theo Quy tắc ban hành kèm Quyết định số 491/QĐ-PVIBH ngày 27/06/2025 &middot; Phân phối qua Hồng Ngọc Hà Travel</div>
+        <div class="hero-meta-note">Theo Quy tắc ban hành kèm Quyết định số 491/QĐ-PVIBH ngày 27/06/2025 của Tổng công ty Bảo hiểm PVI &middot; Phân phối qua Hồng Ngọc Hà Travel</div>
       </section>
     `;
   }
 
   /* ========================================================================
-     Section 01 / 07: Quyền lợi bảo hiểm
+     Section 01 / 07: Quyền lợi bảo hiểm (SOB đơn giản, tinh gọn)
      ======================================================================== */
-  function renderBenefitCard(prefix, item) {
-    const key = `${prefix}-${item.num}`;
-    const hasExtra = (item.details && item.details.length) || (item.notes && item.notes.length) || (item.exclusions && item.exclusions.length);
-    const isOpen = state.expandedBenefits.has(key);
-    const scopeCls = item.scope === 'roundtrip' ? ' is-roundtrip' : '';
-
+  function renderSobTable(items) {
     return `
-      <article class="benefit-card">
-        <div class="benefit-head">
-          <span class="num-circle">${escapeHtml(item.num)}</span>
-          <span class="scope-tag${scopeCls}" title="${escapeHtml(item.scopeLabel)}">${escapeHtml(item.scopeLabel)}</span>
-        </div>
-        <h3 class="benefit-title">${escapeHtml(item.title)}</h3>
-        <p class="benefit-summary">${escapeHtml(item.summary || item.desc)}</p>
-        ${
-          hasExtra
-            ? `
-          <button type="button" class="detail-toggle" data-toggle-benefit="${key}" aria-expanded="${isOpen ? 'true' : 'false'}">
-            <span>${isOpen ? 'Thu gọn chi tiết' : 'Xem chi tiết & điều kiện'}</span>
-            ${icon('chevron-down', 14, 2.2)}
-          </button>
-          <div class="benefit-details${isOpen ? '' : ' is-hidden'}">
-            ${
-              item.details && item.details.length
-                ? item.details.map((line) => `<p>${escapeHtml(line)}</p>`).join('')
-                : ''
-            }
-            ${
-              item.notes && item.notes.length
-                ? `<p class="benefit-details-label">Lưu ý &amp; điều kiện</p><ul>${item.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`
-                : ''
-            }
-            ${
-              item.exclusions && item.exclusions.length
-                ? `<p class="benefit-details-label is-excl">Loại trừ riêng của quyền lợi</p><ul>${item.exclusions.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`
-                : ''
-            }
-          </div>
-        `
-            : ''
-        }
-      </article>
-    `;
-  }
-
-  function renderBenefitMatrix() {
-    const mainRows = DATA.mainBenefits
-      .map(
-        (b) => `
-      <tr>
-        <td><strong>${escapeHtml(b.num)}.</strong> ${escapeHtml(b.title)}</td>
-        <td class="col-center">${b.scope === 'both' ? '<span class="cell-yes">&#10003; Theo GCNBH</span>' : '<span class="cell-no">&mdash;</span>'}</td>
-        <td class="col-center"><span class="cell-yes">&#10003; Theo GCNBH</span></td>
-        <td class="col-center"><span class="cell-yes">&#10003; Theo GCNBH</span></td>
-      </tr>
-    `
-      )
-      .join('');
-
-    const extRows = DATA.extensions
-      .map(
-        (e) => `
-      <tr>
-        <td><strong>${escapeHtml(e.num)}.</strong> ${escapeHtml(e.title)}${e.num === '06' ? '<span class="cell-note">Nội trú dự kiến &gt; 2.000 USD / 50.000.000 VNĐ</span>' : ''}</td>
-        <td class="col-center">${e.scope === 'both' ? '<span class="cell-yes">Tùy chọn</span>' : '<span class="cell-no">&mdash;</span>'}</td>
-        <td class="col-center"><span class="cell-yes">Tùy chọn</span></td>
-        <td class="col-center"><span class="cell-yes">Tùy chọn</span></td>
-      </tr>
-    `
-      )
-      .join('');
-
-    const suppRows = DATA.supplementalBenefits
-      .map((s) => {
-        let oneWay = '<span class="cell-yes">Tùy chọn</span>';
-        if (s.num === '01') oneWay = '<span class="cell-yes">Chỉ Hủy chuyến</span>';
-        if (s.num === '04') oneWay = '<span class="cell-yes">Chiều đi</span>';
-        return `
-      <tr>
-        <td><strong>${escapeHtml(s.num)}.</strong> ${escapeHtml(s.title)}${s.num === '04' ? '<span class="cell-note">Không áp dụng chuyến trở về nơi xuất phát</span>' : ''}</td>
-        <td class="col-center">${oneWay}</td>
-        <td class="col-center"><span class="cell-yes">Tùy chọn</span></td>
-        <td class="col-center"><span class="cell-yes">Tùy chọn</span></td>
-      </tr>
-    `;
-      })
-      .join('');
-
-    return `
-      <div class="notice-banner">
-        ${icon('info', 18, 2)}
-        <div>
-          <strong>Biểu phí &amp; Số tiền bảo hiểm theo từng gói đang chờ cập nhật:</strong> Tài liệu Quy tắc bảo hiểm (QĐ 491/QĐ-PVIBH) quy định khung quyền lợi áp dụng; mức chi trả tối đa (VNĐ/USD), mức phí theo vùng địa lý/số ngày đi và số giờ trì hoãn tối thiểu được ghi cụ thể tại <em>Bảng quyền lợi bảo hiểm</em> đính kèm Hợp đồng / Giấy chứng nhận bảo hiểm.
-        </div>
-      </div>
-      <div class="matrix-wrap">
-        <table class="matrix-table">
+      <div class="sob-table-wrap">
+        <table class="sob-table">
           <thead>
             <tr>
-              <th>Hạng mục quyền lợi / điều kiện</th>
-              <th class="col-center">Chuyến một chiều</th>
-              <th class="col-center">Chuyến khứ hồi</th>
-              <th class="col-center">Hợp đồng năm</th>
+              <th class="col-num">STT</th>
+              <th>Quyền lợi bảo hiểm</th>
+              <th>Tóm tắt phạm vi</th>
+              <th class="col-scope">Áp dụng</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="matrix-group"><td colspan="4">Điều kiện chính</td></tr>
-            <tr>
-              <td>Độ tuổi tham gia</td>
-              <td class="col-center">Từ 07 ngày tuổi</td>
-              <td class="col-center">Từ 07 ngày tuổi</td>
-              <td class="col-center">Từ 07 ngày tuổi</td>
-            </tr>
-            <tr>
-              <td>Thời hạn tối đa</td>
-              <td class="col-center">Theo chuyến (≤ 185 ngày)</td>
-              <td class="col-center">≤ 185 ngày / chuyến</td>
-              <td class="col-center">01 năm (≤ 90 ngày/chuyến)</td>
-            </tr>
-            <tr>
-              <td>Tự động gia hạn miễn phí khi hoãn</td>
-              <td class="col-center"><span class="cell-no">&mdash;</span></td>
-              <td class="col-center"><span class="cell-yes">Tối đa 10 ngày</span></td>
-              <td class="col-center"><span class="cell-yes">Tối đa 10 ngày</span></td>
-            </tr>
-            <tr>
-              <td>Hoàn phí trước ngày hiệu lực</td>
-              <td class="col-center">100% (rớt Visa) / 80%</td>
-              <td class="col-center">100% (rớt Visa) / 80%</td>
-              <td class="col-center">100% (rớt Visa) / 80%</td>
-            </tr>
-            <tr class="matrix-group"><td colspan="4">09 Quyền lợi bảo hiểm chính</td></tr>
-            ${mainRows}
-            <tr class="matrix-group"><td colspan="4">06 Điều khoản mở rộng</td></tr>
-            ${extRows}
-            <tr class="matrix-group"><td colspan="4">07 Quyền lợi bảo hiểm bổ sung</td></tr>
-            ${suppRows}
+            ${items
+              .map(
+                (item) => `
+              <tr>
+                <td class="col-num"><span class="num-circle">${escapeHtml(item.num)}</span></td>
+                <td class="col-name"><strong>${escapeHtml(item.title)}</strong></td>
+                <td class="col-desc">${escapeHtml(item.summary)}</td>
+                <td class="col-scope"><span class="scope-tag${item.scope === 'roundtrip' ? ' is-roundtrip' : ''}">${escapeHtml(item.scopeLabel)}</span></td>
+              </tr>
+            `
+              )
+              .join('')}
           </tbody>
         </table>
       </div>
     `;
   }
 
-  function renderBenefits(navItem) {
+  function renderBenefits() {
     const tabs = [
-      { id: 'chinh', label: '01 · Quyền lợi chính (9)' },
-      { id: 'mo-rong', label: '02 · Điều khoản mở rộng (6)' },
-      { id: 'bo-sung', label: '03 · Quyền lợi bổ sung (7)' },
-      { id: 'bang-han-muc', label: '04 · So sánh & hạn mức' }
+      { id: 'chinh', label: '01 · Quyền lợi chính' },
+      { id: 'mo-rong', label: '02 · Điều khoản mở rộng' },
+      { id: 'bo-sung', label: '03 · Quyền lợi bổ sung' }
     ];
     const subtabsHtml = tabs
       .map(
@@ -491,11 +354,17 @@
       )
       .join('');
 
+    const pdfFooter = `
+      <div class="section-footnote">
+        <strong>Đối chiếu chi tiết:</strong> Số tiền bảo hiểm, giới hạn chi trả và điều kiện cụ thể từng quyền lợi được quy định tại <strong>Bảng quyền lợi bảo hiểm</strong> đính kèm Hợp đồng / Giấy chứng nhận bảo hiểm và <a href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Quy tắc bảo hiểm PVI GoTrip (PDF)</a>.
+      </div>
+    `;
+
     let bodyHtml = '';
     if (state.benefitTab === 'chinh') {
       bodyHtml = `
         <p class="section-lead">
-          Áp dụng cho chuyến đi <strong>một chiều</strong> hoặc <strong>khứ hồi</strong> xuất phát từ Việt Nam ra nước ngoài theo lịch trình, được phân phối qua Hồng Ngọc Hà Travel và bảo hiểm bởi Bảo hiểm PVI theo Quyết định số 491/QĐ-PVIBH ngày 27/06/2025.
+          Tóm tắt quyền lợi áp dụng cho chuyến đi <strong>một chiều</strong> hoặc <strong>khứ hồi</strong> xuất phát từ Việt Nam ra nước ngoài theo lịch trình, phân phối qua Hồng Ngọc Hà Travel và bảo hiểm bởi <strong>Bảo hiểm PVI</strong> theo Quyết định số 491/QĐ-PVIBH ngày 27/06/2025.
         </p>
         <div class="kpi-grid">
           ${DATA.benefitKpis
@@ -513,43 +382,26 @@
             )
             .join('')}
         </div>
-        <div class="section-subhead">
-          <span>09 Quyền lợi bảo hiểm chính</span>
-          <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-muted)">Bấm từng mục để xem điều kiện &amp; loại trừ riêng</span>
-        </div>
-        <div class="benefits-grid">
-          ${DATA.mainBenefits.map((b) => renderBenefitCard('main', b)).join('')}
-        </div>
-        <div class="section-footnote">
-          <strong>Hiệu lực bảo hiểm chính:</strong> Bắt đầu từ thời điểm Người được bảo hiểm hoàn tất thủ tục xuất cảnh tại Việt Nam trong Ngày khởi hành đầu tiên của Chuyến đi (bao gồm thời gian ở trong khu vực sân bay / bến tàu / bến xe). Hết hiệu lực khi: (i) đến sân bay / bến xe / ga tàu / bến tàu tại Nơi đến (với Chuyến đi một chiều); hoặc (ii) rời khỏi khu vực đó ở chặng kết thúc Chuyến đi khứ hồi, hết thời hạn bảo hiểm trên HĐ/GCNBH, hoặc làm thủ tục xuất cảnh để du lịch ra ngoài lãnh thổ Nơi đến theo lịch trình (ngoại trừ trở về Việt Nam), ngày nào đến sớm hơn sẽ được áp dụng (với Chuyến đi khứ hồi).
-        </div>
+        <div class="section-subhead"><span>Tóm tắt quyền lợi bảo hiểm chính</span></div>
+        ${renderSobTable(DATA.mainBenefits)}
+        ${pdfFooter}
       `;
     } else if (state.benefitTab === 'mo-rong') {
       bodyHtml = `
         <p class="section-lead">
-          Trên cơ sở tuân thủ các điều kiện, điều khoản, loại trừ trong Quy tắc bảo hiểm và đóng phí theo quy định của Hợp đồng bảo hiểm, Quý khách có thể tham gia mở rộng thêm <strong>06 điều khoản</strong> dưới đây:
+          Trên cơ sở tuân thủ Quy tắc bảo hiểm và đóng phí theo Hợp đồng bảo hiểm, Quý khách có thể tham gia mở rộng thêm các điều khoản sau:
         </p>
-        <div class="benefits-grid">
-          ${DATA.extensions.map((e) => renderBenefitCard('ext', e)).join('')}
-        </div>
-        <div class="section-footnote">
-          <strong>Lưu ý về Bảo lãnh viện phí:</strong> Chỉ áp dụng cho Chuyến đi khứ hồi khi điều trị nội trú có chi phí dự kiến <strong>trên 2.000 USD hoặc 50.000.000 VNĐ</strong>. Công ty cứu trợ thực hiện bảo lãnh sau khi nhận được ủy quyền của Bảo hiểm PVI.
-        </div>
-      `;
-    } else if (state.benefitTab === 'bo-sung') {
-      bodyHtml = `
-        <p class="section-lead">
-          Khi đã tham gia Phạm vi bảo hiểm chính và đóng phí bổ sung, Quý khách có thể được bảo vệ thêm <strong>07 quyền lợi</strong> về chuyến đi, hành lý, giấy tờ và trách nhiệm cá nhân:
-        </p>
-        <div class="benefits-grid">
-          ${DATA.supplementalBenefits.map((s) => renderBenefitCard('supp', s)).join('')}
-        </div>
-        <div class="section-footnote">
-          <strong>Hiệu lực riêng cho quyền lợi Hủy bỏ chuyến đi:</strong> Bắt đầu vào ngày cấp Hợp đồng / Giấy chứng nhận bảo hiểm hoặc ngày thứ <strong>60</strong> trước Ngày khởi hành đầu tiên (tùy thời điểm nào xảy ra sau) và hết hiệu lực vào Ngày khởi hành đầu tiên. Các quyền lợi bổ sung khác có hiệu lực tương tự Phạm vi bảo hiểm chính.
-        </div>
+        ${renderSobTable(DATA.extensions)}
+        ${pdfFooter}
       `;
     } else {
-      bodyHtml = renderBenefitMatrix();
+      bodyHtml = `
+        <p class="section-lead">
+          Khi đã tham gia Phạm vi bảo hiểm chính và đóng phí bổ sung, Quý khách được bảo vệ thêm các quyền lợi về chuyến đi, hành lý, giấy tờ và trách nhiệm cá nhân:
+        </p>
+        ${renderSobTable(DATA.supplementalBenefits)}
+        ${pdfFooter}
+      `;
     }
 
     return { subtabsHtml, bodyHtml };
@@ -595,7 +447,7 @@
     `;
   }
 
-  function renderEligibility(navItem) {
+  function renderEligibility() {
     const tabs = [
       { id: 'doi-tuong', label: '01 · Đối tượng & thời hạn' },
       { id: 'dinh-nghia', label: '02 · Định nghĩa chính (48)' },
@@ -645,9 +497,7 @@
             .map(
               (r) => `
             <div class="kpi-card${r.tone === 'featured' ? ' is-featured' : ''}">
-              <div class="kpi-eyebrow">
-                <span>HOÀN PHÍ</span>
-              </div>
+              <div class="kpi-eyebrow"><span>HOÀN PHÍ</span></div>
               <div class="kpi-value" style="font-size:clamp(19px,1.9vw,24px)">${escapeHtml(r.badge)}</div>
               <div class="kpi-sub" style="font-weight:600;margin-top:8px;color:${r.tone === 'featured' ? '#fff' : 'var(--ink-primary)'}">${escapeHtml(r.title)}</div>
               <div class="kpi-sub" style="margin-top:4px">${escapeHtml(r.desc)}</div>
@@ -676,221 +526,12 @@
   }
 
   /* ========================================================================
-     Section 03 / 07: Quy trình bồi thường
+     Section 03 / 07: Quy trình bồi thường (xử lý hồ sơ offline thực tế)
      ======================================================================== */
-  function renderClaimScreen(idx) {
-    const step = DATA.claimSteps[idx];
-    const customImg = Array.isArray(CONFIG.claimStepImages) ? CONFIG.claimStepImages[idx] : '';
-    if (customImg) {
-      return `<img class="mp-shot" src="${escapeHtml(customImg)}" alt="${escapeHtml(step.title)}" decoding="async" />`;
-    }
-
-    switch (step.screen) {
-      case 'email':
-        return `
-          <div class="mp-email">
-            <img class="mp-pvi-center" src="./assets/pvi-logo.svg" alt="PVI Insurance" decoding="async" />
-            <div class="mp-mail-icon">${icon('file-text', 24, 1.7)}</div>
-            <div class="mp-mail-sub">[Bảo hiểm PVI]</div>
-            <div class="mp-mail-heading">GIẤY CHỨNG NHẬN &amp; HƯỚNG DẪN<br/>BẢO HIỂM DU LỊCH QUỐC TẾ PVI GOTRIP</div>
-            <div class="mp-mail-code">SỐ HĐ: PVI-GT-2026-000128</div>
-            <p class="mp-mail-copy">Kính gửi Quý khách, cảm ơn Quý khách đã tham gia <strong>PVI GoTrip</strong> qua Hồng Ngọc Hà Travel. Khi phát sinh sự kiện bảo hiểm, vui lòng truy cập Cổng bồi thường để khai báo trực tuyến:</p>
-            <div class="mp-mail-box">
-              <div class="mp-mail-box-head">THÔNG TIN HỒ SƠ</div>
-              <div class="mp-kv"><span>Người được bảo hiểm</span><strong>Nguyễn Minh Anh</strong></div>
-              <div class="mp-kv"><span>Số hợp đồng / GCNBH</span><strong>PVI-GT-2026-000128</strong></div>
-              <div class="mp-kv"><span>Hành trình</span><strong>Việt Nam &rarr; Nhật Bản</strong></div>
-              <div class="mp-kv"><span>Thời hạn bảo hiểm</span><strong>15/08/2026 &ndash; 22/08/2026</strong></div>
-              <div class="mp-kv"><span>Thời hạn thông báo</span><strong>Trong vòng 30 ngày</strong></div>
-            </div>
-            <div class="mp-mail-foot">Trường hợp điều trị nội trú dự kiến &gt; 2.000 USD / 50.000.000 VNĐ, vui lòng gọi Công ty cứu trợ toàn cầu để được bảo lãnh viện phí.</div>
-          </div>
-        `;
-      case 'login':
-        return `
-          <div class="mp-login">
-            <div class="mp-topbar-plain">
-              <img src="./assets/pvi-logo.svg" alt="PVI Insurance" decoding="async" />
-              <span class="mp-lang">Tiếng Việt &#9662;</span>
-            </div>
-            <div class="mp-login-card">
-              <div class="mp-login-title">Đăng nhập</div>
-              <p class="mp-login-sub">Vui lòng sử dụng tài khoản email được liên kết với Hợp đồng bảo hiểm của bạn để nhận mã OTP.</p>
-              <div class="mp-input-mock">${icon('mail', 14, 1.8)}<span>minhanh@email.com</span></div>
-              <div class="mp-primary-mock">Đồng ý và tiếp tục</div>
-              <div class="mp-otp-hint">
-                <span>Mã OTP 6 số gửi về email:</span>
-                <div class="mp-otp-boxes"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>6</i></div>
-              </div>
-            </div>
-            <div class="mp-disclaimer">
-              Cổng bồi thường hỗ trợ quá trình giải quyết quyền lợi cho sản phẩm <strong>PVI GoTrip</strong> do Bảo hiểm PVI cung cấp. Bằng việc tiếp tục, bạn đồng ý với <u>Điều khoản dịch vụ</u> và <u>Chính sách bảo mật</u>.
-            </div>
-          </div>
-        `;
-      case 'policies':
-        return `
-          <div class="mp-portal">
-            <div class="mp-topbar-plain">
-              <img src="./assets/pvi-logo.svg" alt="PVI Insurance" decoding="async" />
-              <span class="mp-top-icons">${icon('phone', 14, 1.8)}${icon('user', 14, 1.8)}</span>
-            </div>
-            <div class="mp-page-head">&lsaquo; Bảo hiểm của tôi</div>
-            <div class="mp-tabs">
-              <span class="is-on">Tất cả</span>
-              <span>Được bảo hiểm</span>
-              <span>Hủy bỏ</span>
-              <span>Hết hiệu lực</span>
-            </div>
-            <div class="mp-policy-card">
-              <div class="mp-badge-row">
-                <span class="mp-tag-mini">Du lịch quốc tế</span>
-                <span class="mp-pill-status is-active">Được bảo hiểm</span>
-              </div>
-              <div class="mp-card-name">PVI GoTrip</div>
-              <div class="mp-kv"><span>Hành trình</span><strong>Việt Nam &rarr; Nhật Bản (Khứ hồi)</strong></div>
-              <div class="mp-kv"><span>Số hợp đồng</span><strong>PVI-GT-2026-000128</strong></div>
-              <div class="mp-kv"><span>Thời gian bảo hiểm</span><strong>15/08/2026 &ndash; 22/08/2026</strong></div>
-              <div class="mp-kv"><span>Kênh mua hàng</span><strong>Hồng Ngọc Hà Travel</strong></div>
-              <div class="mp-card-foot"><span class="mp-link-btn">Xem thêm</span></div>
-            </div>
-            <div class="mp-policy-card is-faded">
-              <div class="mp-badge-row">
-                <span class="mp-tag-mini">Du lịch quốc tế</span>
-                <span class="mp-pill-status">Hết hiệu lực</span>
-              </div>
-              <div class="mp-card-name">PVI GoTrip</div>
-              <div class="mp-kv"><span>Hành trình</span><strong>Việt Nam &rarr; Singapore (Khứ hồi)</strong></div>
-              <div class="mp-kv"><span>Số hợp đồng</span><strong>PVI-GT-2026-000074</strong></div>
-            </div>
-          </div>
-        `;
-      case 'benefit':
-        return `
-          <div class="mp-portal">
-            <div class="mp-topbar-accent">
-              <span>PVI GoTrip &middot; Yêu cầu bồi thường</span>
-              <span>1 / 2</span>
-            </div>
-            <div class="mp-wiz-head">
-              <strong><span class="mp-wiz-num">01</span> Chọn quyền lợi</strong>
-              <span>1 trong 2</span>
-            </div>
-            <div class="mp-radio-list">
-              <div class="mp-radio is-selected"><em></em><span>Chi phí y tế / Tai nạn ở nước ngoài</span></div>
-              <div class="mp-radio"><em></em><span>Trợ cấp nằm viện tại nước ngoài</span></div>
-              <div class="mp-radio"><em></em><span>Hủy / Rút ngắn / Trì hoãn chuyến đi</span></div>
-              <div class="mp-radio"><em></em><span>Nhận hành lý chậm / Mất mát hành lý</span></div>
-              <div class="mp-radio"><em></em><span>Mất giấy tờ tùy thân</span></div>
-              <div class="mp-radio"><em></em><span>Trách nhiệm cá nhân</span></div>
-            </div>
-            <div class="mp-primary-mock" style="width:130px;margin-top:12px">Tiếp tục</div>
-            <div class="mp-wiz-collapsed">
-              <strong><span class="mp-wiz-num">02</span> Hồ sơ yêu cầu bồi thường</strong>
-              <span>2 trong 2</span>
-            </div>
-          </div>
-        `;
-      case 'form':
-        return `
-          <div class="mp-portal">
-            <div class="mp-topbar-accent">
-              <span>PVI GoTrip &middot; Yêu cầu bồi thường</span>
-              <span>2 / 2</span>
-            </div>
-            <div class="mp-wiz-head">
-              <strong><span class="mp-wiz-num">02</span> Hồ sơ yêu cầu bồi thường</strong>
-              <span>2 trong 2</span>
-            </div>
-            <div class="mp-field-grid">
-              <div class="mp-field"><label>Tên chủ tài khoản</label><div>NGUYEN MINH ANH</div></div>
-              <div class="mp-field"><label>Số tài khoản ngân hàng</label><div>0123 4567 8910</div></div>
-              <div class="mp-field"><label>Tên ngân hàng</label><div>Vietcombank</div></div>
-              <div class="mp-field"><label>Số điện thoại</label><div>090x xxx xxx</div></div>
-            </div>
-            <div class="mp-upload-row">
-              <div class="mp-upload-box"><span>&#8679; Upload</span><small>CCCD / Hộ chiếu</small></div>
-              <div class="mp-upload-box"><span>&#8679; Upload</span><small>Vé &amp; Hóa đơn gốc</small></div>
-              <div class="mp-upload-box"><span>&#8679; Upload</span><small>Chứng từ y tế / Hãng</small></div>
-            </div>
-            <div class="mp-form-note">Chứng từ nước ngoài không phải tiếng Anh cần kèm bản dịch thuật có công chứng sang tiếng Việt.</div>
-            <div class="mp-check-mock">&#9745; Tôi cam kết thông tin và chứng từ cung cấp là trung thực.</div>
-            <div class="mp-primary-mock" style="width:120px;margin-top:10px">Gửi hồ sơ</div>
-          </div>
-        `;
-      case 'track':
-      default:
-        return `
-          <div class="mp-portal">
-            <div class="mp-topbar-plain">
-              <img src="./assets/pvi-logo.svg" alt="PVI Insurance" decoding="async" />
-              <span class="mp-top-icons">${icon('phone', 14, 1.8)}${icon('user', 14, 1.8)}</span>
-            </div>
-            <div class="mp-page-head">&lsaquo; Các yêu cầu bồi thường</div>
-            <div class="mp-tabs">
-              <span class="is-on">Tất cả</span>
-              <span>Đang xử lý</span>
-              <span>Hoàn tất</span>
-              <span>Đóng</span>
-            </div>
-            <div class="mp-policy-card">
-              <div class="mp-badge-row">
-                <span class="mp-tag-mini">Chi phí y tế</span>
-                <span class="mp-pill-status is-pending">Đang xử lý</span>
-              </div>
-              <div class="mp-card-name">PVI GoTrip</div>
-              <div class="mp-kv"><span>Mã bồi thường</span><strong>PVI-GT-Claim-260818-A1K9</strong></div>
-              <div class="mp-kv"><span>Số hợp đồng</span><strong>PVI-GT-2026-000128</strong></div>
-              <div class="mp-card-foot"><span class="mp-link-btn">Xem thêm</span></div>
-            </div>
-            <div class="mp-policy-card">
-              <div class="mp-badge-row">
-                <span class="mp-tag-mini">Nhận hành lý chậm</span>
-                <span class="mp-pill-status is-paying">Đang xử lý thanh toán tiền bồi thường</span>
-              </div>
-              <div class="mp-card-name">PVI GoTrip</div>
-              <div class="mp-kv"><span>Mã bồi thường</span><strong>PVI-GT-Claim-260512-M4P2</strong></div>
-              <div class="mp-kv"><span>Số hợp đồng</span><strong>PVI-GT-2026-000074</strong></div>
-              <div class="mp-card-foot"><span class="mp-link-btn">Xem thêm</span></div>
-            </div>
-          </div>
-        `;
-    }
-  }
-
-  function updateClaimStepDom(idx) {
-    const step = DATA.claimSteps[idx];
-    const isLast = idx === DATA.claimSteps.length - 1;
-    const btns = document.querySelectorAll('#claim-steps-list .step-btn');
-    btns.forEach((btn, i) => {
-      const active = i === idx;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-expanded', active ? 'true' : 'false');
-    });
-
-    const screenEl = document.getElementById('claim-preview-screen');
-    const prev = document.getElementById('claim-pager-prev');
-    const next = document.getElementById('claim-pager-next');
-    const label = document.getElementById('claim-pager-label');
-
-    if (screenEl) screenEl.innerHTML = renderClaimScreen(idx);
-    if (prev) {
-      prev.setAttribute('data-claim-step', String(idx - 1));
-      prev.disabled = idx === 0;
-    }
-    if (next) {
-      next.setAttribute('data-claim-step', isLast ? '0' : String(idx + 1));
-      next.disabled = false;
-      next.textContent = isLast ? 'Xem lại từ đầu' : 'Bước tiếp →';
-    }
-    if (label) label.textContent = `Bước ${step.num} / 06`;
-  }
-
-  function renderClaims(navItem) {
+  function renderClaims() {
     const tabs = [
-      { id: 'cac-buoc', label: '01 · Các bước khai báo' },
-      { id: 'chung-tu', label: '02 · Danh mục chứng từ' },
-      { id: 'trang-thai', label: '03 · Trạng thái hồ sơ' }
+      { id: 'cac-buoc', label: '01 · Quy trình nộp hồ sơ' },
+      { id: 'chung-tu', label: '02 · Danh mục chứng từ' }
     ];
     const subtabsHtml = tabs
       .map(
@@ -916,65 +557,59 @@
 
     let tabContent = '';
     if (state.claimTab === 'cac-buoc') {
-      const step = DATA.claimSteps[state.claimStepIdx];
-      const qrBlock = CONFIG.claimQrUrl
-        ? `<img class="portal-qr-img" src="${escapeHtml(CONFIG.claimQrUrl)}" alt="Mã QR Cổng bồi thường PVI GoTrip" />`
-        : `<div class="portal-qr-box"><span>QR Cổng<br/>bồi thường</span><span style="opacity:0.7;font-size:9.5px;margin-top:3px">Chờ cập nhật</span></div>`;
-      const portalAction = CONFIG.claimPortalUrl
-        ? `<a class="portal-btn" href="${escapeHtml(CONFIG.claimPortalUrl)}"${isExternalUrl(CONFIG.claimPortalUrl) ? ' target="_blank" rel="noopener"' : ''}>Mở Cổng bồi thường ${isExternalUrl(CONFIG.claimPortalUrl) ? '&#8599;' : '&rarr;'}</a>`
-        : `<button type="button" class="portal-btn" data-subtab="claimTab" data-val="chung-tu">Mở danh mục chứng từ &rarr;</button>`;
-      const addressText = CONFIG.claimPortalDisplayHost || 'pvi-gotrip.iglooinsure.com';
-      const isLast = state.claimStepIdx === DATA.claimSteps.length - 1;
-
       tabContent = `
-        <div class="claims-split">
-          <div>
-            <div class="steps-list" id="claim-steps-list" role="list">
+        <div class="claims-offline-grid">
+          <div class="offline-steps-card">
+            <div class="offline-card-title">05 bước yêu cầu trả tiền bảo hiểm</div>
+            <ol class="offline-steps-list">
               ${DATA.claimSteps
-                .map((s, i) => {
-                  const active = i === state.claimStepIdx;
-                  return `
-                  <button type="button" class="step-btn${active ? ' is-active' : ''}" data-claim-step="${i}" aria-expanded="${active}">
-                    <span class="step-badge">${escapeHtml(s.num)}</span>
-                    <div class="step-content">
-                      <div class="step-title">${escapeHtml(s.title)}</div>
-                      <div class="step-desc">${escapeHtml(s.desc)}</div>
-                    </div>
-                  </button>
-                `;
-                })
+                .map(
+                  (s) => `
+                <li class="offline-step-item">
+                  <span class="num-circle">${escapeHtml(s.num)}</span>
+                  <div>
+                    <div class="offline-step-head">${escapeHtml(s.title)}</div>
+                    <p class="offline-step-desc">${escapeHtml(s.desc)}</p>
+                  </div>
+                </li>
+              `
+                )
                 .join('')}
-            </div>
-            <div class="portal-card">
-              ${qrBlock}
-              <div class="portal-info">
-                <h3>Quét mã QR để mở Cổng bồi thường</h3>
-                <p>Hoặc truy cập bằng link trong email thông báo của PVI. ${CONFIG.claimPortalUrl ? 'Nộp và theo dõi tiến độ trực tuyến nhanh chóng.' : 'Gắn link & mã QR cổng PVI GoTrip vào GOTRIP_CONFIG để mở trực tiếp.'}</p>
-                ${portalAction}
-              </div>
-            </div>
-            <p class="multi-pax-note"><strong>Booking nhiều hành khách:</strong> Cổng hiển thị hồ sơ theo từng khách hàng. Quý khách vui lòng khai báo lần lượt cho từng người.</p>
+            </ol>
           </div>
 
-          <div class="preview-column">
-            <div class="browser-frame">
-              <div class="browser-chrome">
-                <div class="browser-dots"><span></span><span></span><span></span></div>
-                <div class="browser-address">${escapeHtml(addressText)}</div>
+          <div class="offline-aside">
+            <div class="offline-card">
+              <div class="offline-card-title">Tiếp nhận thông báo &amp; hướng dẫn hồ sơ</div>
+              <p class="offline-card-text">
+                Hiện tại, hồ sơ bồi thường Bảo hiểm du lịch quốc tế <strong>PVI GoTrip</strong> được <strong>Bảo hiểm PVI</strong> tiếp nhận và giải quyết theo hình thức <strong>nộp hồ sơ bản gốc / bản sao hợp lệ</strong> (trực tiếp hoặc chuyển phát nhanh). Khi phát sinh sự cố, Quý khách vui lòng liên hệ tổng đài hỗ trợ để nhận mẫu Giấy yêu cầu trả tiền bảo hiểm và địa chỉ nộp hồ sơ:
+              </p>
+              <div class="offline-contact-pills">
+                ${CONFIG.hotlines
+                  .map(
+                    (h) => `<a class="offline-contact-pill" href="${escapeHtml(h.href)}">${icon('phone', 14, 2)}<span>${escapeHtml(h.display)}</span></a>`
+                  )
+                  .join('')}
+                <a class="offline-contact-pill" href="mailto:${escapeHtml(CONFIG.claimEmail)}">${icon('mail', 14, 2)}<span>${escapeHtml(CONFIG.claimEmail)}</span></a>
               </div>
-              <div class="browser-body mp-stage" id="claim-preview-screen">
-                ${renderClaimScreen(state.claimStepIdx)}
+              <div class="offline-actions">
+                <button type="button" class="pager-btn is-primary" data-subtab="claimTab" data-val="chung-tu">Xem danh mục chứng từ &rarr;</button>
+                <a class="pager-btn" href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Tải Quy tắc PDF</a>
               </div>
             </div>
-            <div class="preview-pager">
-              <button type="button" class="pager-btn" id="claim-pager-prev" data-claim-step="${state.claimStepIdx - 1}" ${state.claimStepIdx === 0 ? 'disabled' : ''}>&larr; Trước</button>
-              <span class="pager-label" id="claim-pager-label">Bước ${escapeHtml(step.num)} / 06</span>
-              <button type="button" class="pager-btn is-primary" id="claim-pager-next" data-claim-step="${isLast ? 0 : state.claimStepIdx + 1}">${isLast ? 'Xem lại từ đầu' : 'Bước tiếp &rarr;'}</button>
+
+            <div class="offline-dark-card">
+              <div class="offline-dark-eyebrow">LƯU Ý QUAN TRỌNG</div>
+              <ul class="offline-dark-list">
+                <li><strong>Cứu trợ &amp; bảo lãnh viện phí:</strong> Với trường hợp cần vận chuyển y tế cấp cứu, hồi hương hoặc điều trị nội trú dự kiến <strong>trên 2.000 USD / 50.000.000 VNĐ</strong>, cần liên hệ Công ty cứu trợ để Bảo hiểm PVI ủy quyền trước khi thu xếp dịch vụ.</li>
+                <li><strong>Mốc 24 giờ:</strong> Trình báo Hãng vận chuyển / Công an trong vòng 24 giờ khi mất hành lý hoặc giấy tờ tùy thân; nhập viện nội trú trong 24 giờ sau khi nhập cảnh trở về Việt Nam nếu cần điều trị tiếp.</li>
+                <li><strong>Ngôn ngữ chứng từ:</strong> Chứng từ y tế, chứng từ thanh toán nước ngoài không phải tiếng Anh cần dịch thuật có công chứng sang tiếng Việt gửi kèm hồ sơ.</li>
+              </ul>
             </div>
           </div>
         </div>
       `;
-    } else if (state.claimTab === 'chung-tu') {
+    } else {
       const cats = [
         { id: 'all', label: 'Tất cả (16)' },
         { id: 'chung', label: 'Hồ sơ chung' },
@@ -1020,30 +655,6 @@
           <strong>Lưu ý về ngôn ngữ &amp; làm rõ chứng từ:</strong> Chứng từ y tế, chứng từ thanh toán phát sinh ở nước ngoài <strong>không phải tiếng Anh</strong> phải được dịch thuật có công chứng ra tiếng Việt (chi phí do Người được bảo hiểm chịu). Bảo hiểm PVI có quyền yêu cầu làm rõ hoặc bổ sung thông tin khi cần thiết (chi phí bổ sung do Người được bảo hiểm/Người thụ hưởng chịu).
         </div>
       `;
-    } else {
-      const fillRatio = (state.claimStatusIdx + 1) / DATA.claimStatuses.length;
-      tabContent = `
-        <div class="status-track">
-          <div class="status-track-fill" id="status-track-fill" style="transform:scaleX(${fillRatio})"></div>
-        </div>
-        <div class="status-grid" id="status-grid">
-          ${DATA.claimStatuses
-            .map((st, i) => {
-              const active = i === state.claimStatusIdx;
-              return `
-              <button type="button" class="status-card${active ? ' is-active' : ''}" data-claim-status="${i}" aria-pressed="${active}" aria-label="${escapeHtml(st.eyebrow + ' — ' + st.title)}">
-                <div class="status-eyebrow"><span class="status-dot"></span><span>${escapeHtml(st.eyebrow)}</span></div>
-                <h3 class="status-title">${escapeHtml(st.title)}</h3>
-                <p class="status-desc">${escapeHtml(st.desc)}</p>
-              </button>
-            `;
-            })
-            .join('')}
-        </div>
-        <div class="section-footnote">
-          Bảo hiểm PVI giải quyết và trả tiền bảo hiểm trong vòng <strong>15 ngày</strong> kể từ ngày nhận đủ hồ sơ hợp lệ. Thời hiệu khởi kiện về hợp đồng bảo hiểm là <strong>03 năm</strong> kể từ thời điểm phát sinh tranh chấp.
-        </div>
-      `;
     }
 
     return { subtabsHtml, bodyHtml: statsHtml + tabContent };
@@ -1052,7 +663,7 @@
   /* ========================================================================
      Section 04 / 07: Các điểm loại trừ
      ======================================================================== */
-  function renderExclusions(navItem) {
+  function renderExclusions() {
     const tabs = [
       { id: 'chung', label: '01 · Loại trừ chung (19)' },
       { id: 'bo-sung', label: '02 · Loại trừ bổ sung & riêng' }
@@ -1094,12 +705,18 @@
   }
 
   /* ========================================================================
-     Section 05 / 07: Xác nhận khi tham gia bảo hiểm
+     Section 05 / 07: Xác nhận khi tham gia bảo hiểm (Declaration)
      ======================================================================== */
-  function renderTerms(navItem) {
+  function renderTerms() {
+    const hnhPrivacyHtml = CONFIG.hnhPrivacyUrl
+      ? `<a href="${escapeHtml(CONFIG.hnhPrivacyUrl)}" target="_blank" rel="noopener">Chính sách bảo mật của Hồng Ngọc Hà Travel</a>`
+      : 'Chính sách bảo mật của Hồng Ngọc Hà Travel';
+
+    const privacyClauseHtml = `Đồng ý để Bảo hiểm PVI và Công ty cứu trợ toàn cầu xử lý dữ liệu cá nhân (bao gồm thông tin sức khỏe, hồ sơ y tế khi phát sinh sự kiện bảo hiểm) theo <a href="${escapeHtml(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Chính sách bảo vệ dữ liệu cá nhân của Bảo hiểm PVI</a> và ${hnhPrivacyHtml}.`;
+
     const bodyHtml = `
       <p class="section-lead">
-        Khi lựa chọn tham gia <strong>PVI GoTrip</strong> và tích vào ô xác nhận tại bước mua bảo hiểm trên Hồng Ngọc Hà Travel, Quý khách xác nhận các nội dung sau:
+        Khi lựa chọn và thanh toán phí bảo hiểm <strong>PVI GoTrip</strong> thành công với Hồng Ngọc Hà Travel, Quý khách xác nhận các nội dung sau:
       </p>
       <ol class="confirm-list">
         ${DATA.confirmations
@@ -1107,7 +724,7 @@
             (c) => `
           <li class="confirm-item">
             <span class="confirm-num">${escapeHtml(c.num)}</span>
-            <span>${c.html}</span>
+            <span>${c.dynamicPrivacy ? privacyClauseHtml : c.html}</span>
           </li>
         `
           )
@@ -1123,7 +740,7 @@
   /* ========================================================================
      Section 06 / 07: Câu hỏi thường gặp
      ======================================================================== */
-  function renderFaq(navItem) {
+  function renderFaq() {
     const subtabsHtml = DATA.faqTabs
       .map(
         (t) =>
@@ -1161,7 +778,7 @@
   function renderContact() {
     const bodyHtml = `
       <p class="section-lead">
-        Bảo hiểm PVI hỗ trợ tra cứu quyền lợi, hướng dẫn hồ sơ và tiếp nhận yêu cầu bồi thường cho khách hàng mua bảo hiểm trên Hồng Ngọc Hà.
+        Bảo hiểm PVI hỗ trợ tra cứu quyền lợi, hướng dẫn hồ sơ và tiếp nhận yêu cầu bồi thường cho khách hàng tham gia bảo hiểm <strong>PVI GoTrip</strong> với Hồng Ngọc Hà Travel.
       </p>
       <div class="contact-grid">
         <div class="hotline-card">
@@ -1204,7 +821,7 @@
               <span class="contact-card-icon">${icon('file-text', 18, 1.9)}</span>
               <div>
                 <h3>Về hồ sơ bồi thường</h3>
-                <div class="contact-card-sub">Khai báo, bổ sung, tiến độ chi trả</div>
+                <div class="contact-card-sub">Thông báo sự cố, hướng dẫn chứng từ &amp; nộp hồ sơ</div>
               </div>
             </div>
             <div class="email-line">
@@ -1223,11 +840,11 @@
         </div>
         <div class="attr-logos">
           <a class="brand-link" href="${escapeHtml(CONFIG.pviUrl)}" target="_blank" rel="noopener" title="Bảo hiểm PVI">
-            <img class="logo-pvi" src="./assets/pvi-logo.svg" alt="Bảo hiểm PVI" />
+            <img class="logo-pvi" src="./assets/pvi-logo.png" alt="Bảo hiểm PVI" />
           </a>
           <span class="brand-divider" aria-hidden="true"></span>
           <a class="brand-link" href="${escapeHtml(CONFIG.hnhUrl)}" target="_blank" rel="noopener" title="Hồng Ngọc Hà Travel">
-            <img class="logo-hnh" src="./assets/hnh-logo.svg" alt="Hồng Ngọc Hà Travel" />
+            <img class="logo-hnh" src="./assets/hnh-logo.png" alt="Hồng Ngọc Hà Travel" />
           </a>
         </div>
       </footer>
@@ -1294,10 +911,6 @@
     syncNav(scrollPill);
   }
 
-  function renderActiveSubtabOnly() {
-    activateTabPane(state.sectionId);
-  }
-
   function syncDocCounter() {
     const count = state.checkedDocs.size;
     const countEl = document.getElementById('doc-checked-count');
@@ -1321,27 +934,14 @@
     }
   }
 
-  function openPdfModal() {
-    if (!pdfModalEl) return;
-    pdfModalEl.classList.remove('is-hidden');
-  }
-
-  function closePdfModal() {
-    if (!pdfModalEl) return;
-    pdfModalEl.classList.add('is-hidden');
-  }
-
   /* ========================================================================
-     Event Delegation (all intra-panel actions update in-place, zero flash)
+     Event Delegation
      ======================================================================== */
   document.addEventListener('click', function (e) {
     const gotoEl = e.target.closest('[data-goto]');
     if (gotoEl && !gotoEl.disabled) {
       const target = gotoEl.getAttribute('data-goto');
-      if (target) {
-        closePdfModal();
-        goToSection(target, true);
-      }
+      if (target) goToSection(target, true);
       return;
     }
 
@@ -1351,47 +951,7 @@
       const val = subtabEl.getAttribute('data-val');
       if (key && val && state[key] !== val) {
         state[key] = val;
-        renderActiveSubtabOnly();
-      }
-      return;
-    }
-
-    const benefitToggle = e.target.closest('[data-toggle-benefit]');
-    if (benefitToggle) {
-      const id = benefitToggle.getAttribute('data-toggle-benefit');
-      const willOpen = !state.expandedBenefits.has(id);
-      if (willOpen) state.expandedBenefits.add(id);
-      else state.expandedBenefits.delete(id);
-      benefitToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      const labelSpan = benefitToggle.querySelector('span');
-      if (labelSpan) labelSpan.textContent = willOpen ? 'Thu gọn chi tiết' : 'Xem chi tiết & điều kiện';
-      const detailsEl = benefitToggle.nextElementSibling;
-      if (detailsEl) detailsEl.classList.toggle('is-hidden', !willOpen);
-      return;
-    }
-
-    const claimStepEl = e.target.closest('[data-claim-step]');
-    if (claimStepEl && !claimStepEl.disabled) {
-      const idx = Number(claimStepEl.getAttribute('data-claim-step'));
-      if (idx >= 0 && idx < DATA.claimSteps.length && idx !== state.claimStepIdx) {
-        state.claimStepIdx = idx;
-        updateClaimStepDom(idx);
-      }
-      return;
-    }
-
-    const claimStatusEl = e.target.closest('[data-claim-status]');
-    if (claimStatusEl) {
-      const idx = Number(claimStatusEl.getAttribute('data-claim-status'));
-      if (idx >= 0 && idx < DATA.claimStatuses.length && idx !== state.claimStatusIdx) {
-        state.claimStatusIdx = idx;
-        const fill = document.getElementById('status-track-fill');
-        if (fill) fill.style.transform = `scaleX(${(idx + 1) / DATA.claimStatuses.length})`;
-        document.querySelectorAll('#status-grid .status-card').forEach((card, i) => {
-          const active = i === idx;
-          card.classList.toggle('is-active', active);
-          card.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
+        activateTabPane(state.sectionId);
       }
       return;
     }
@@ -1442,9 +1002,7 @@
     const actionEl = e.target.closest('[data-action]');
     if (actionEl) {
       const action = actionEl.getAttribute('data-action');
-      if (action === 'open-pdf-modal') openPdfModal();
-      else if (action === 'close-pdf-modal') closePdfModal();
-      else if (action === 'reset-docs') {
+      if (action === 'reset-docs') {
         state.checkedDocs.clear();
         document.querySelectorAll('#doc-list .doc-item').forEach((item) => {
           item.classList.remove('is-checked');
@@ -1463,11 +1021,6 @@
         actionEl.remove();
         if (wrap) wrap.innerHTML = renderDefinitionsGrid();
       }
-      return;
-    }
-
-    if (e.target === pdfModalEl) {
-      closePdfModal();
     }
   });
 
@@ -1504,13 +1057,8 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      closePdfModal();
-      return;
-    }
     const tag = document.activeElement ? document.activeElement.tagName : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (pdfModalEl && !pdfModalEl.classList.contains('is-hidden')) return;
 
     const idx = DATA.nav.findIndex((n) => n.id === state.sectionId);
     if (e.key === 'ArrowRight' && idx < DATA.nav.length - 1) {
@@ -1527,9 +1075,7 @@
     }
   });
 
-  /* ========================================================================
-     Bootstrap
-     ======================================================================== */
+  /* Bootstrap */
   initStaticAssets();
   const initialHash = window.location.hash.replace(/^#/, '');
   if (initialHash && DATA.nav.some((n) => n.id === initialHash)) {

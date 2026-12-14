@@ -335,21 +335,21 @@ body.is-panel-view .plane-flight {
 }
 
 .logo-pvi {
-  height: 42px;
+  height: 36px;
   width: auto;
   display: block;
 }
 
 .logo-hnh {
-  height: 54px;
+  height: 46px;
   width: auto;
   display: block;
 }
 
 .brand-divider {
   width: 1px;
-  height: 28px;
-  background: rgba(12, 74, 110, 0.26);
+  height: 26px;
+  background: rgba(12, 74, 110, 0.24);
   flex-shrink: 0;
 }
 
@@ -2758,12 +2758,210 @@ body.is-panel-view .plane-flight {
   flex-shrink: 0;
 }
 
+/* Compact SOB Table (01 / 07) */
+.sob-table-wrap {
+  background: var(--card-bg-strong);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+  box-shadow: var(--shadow-card);
+}
+
+.sob-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 660px;
+}
+
+.sob-table th,
+.sob-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.sob-table thead th {
+  background: rgba(29, 53, 131, 0.06);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 11px 16px;
+}
+
+.sob-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sob-table .col-num {
+  width: 62px;
+}
+
+.sob-table .col-name {
+  width: 245px;
+  color: var(--ink-primary);
+}
+
+.sob-table .col-desc {
+  color: var(--ink-body);
+}
+
+.sob-table .col-scope {
+  width: 165px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Offline Claims Layout (03 / 07) */
+.claims-offline-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.15fr) minmax(300px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.offline-steps-card,
+.offline-card {
+  background: var(--card-bg-strong);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.offline-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.offline-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.offline-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.offline-step-item:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.offline-step-item:last-child {
+  padding-bottom: 2px;
+}
+
+.offline-step-head {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.offline-step-desc {
+  margin: 0;
+  font-size: 13.4px;
+  line-height: 1.58;
+  color: var(--ink-body);
+}
+
+.offline-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.offline-card-text {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.offline-contact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.offline-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-tint);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.offline-contact-pill:hover {
+  background: #dce3f6;
+  color: var(--navy-hover);
+}
+
+.offline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.offline-actions a.pager-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.offline-dark-card {
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  background: linear-gradient(135deg, var(--navy-bright) 0%, var(--navy) 100%);
+  color: #ffffff;
+}
+
+.offline-dark-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 10px;
+}
+
+.offline-dark-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.9);
+}
+
 .attr-logos .logo-pvi {
-  height: 40px;
+  height: 38px;
 }
 
 .attr-logos .logo-hnh {
-  height: 52px;
+  height: 48px;
 }
 
 /* ==========================================================================
@@ -2855,7 +3053,8 @@ body.is-panel-view .plane-flight {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .claims-split {
+  .claims-split,
+  .claims-offline-grid {
     grid-template-columns: 1fr;
   }
 

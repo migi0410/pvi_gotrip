@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Animated Sky & Clouds Backdrop (soft radial gradients, zero costly blur filters) -->
+    <!-- Animated Sky & Clouds Backdrop -->
     <div class="sky-backdrop" aria-hidden="true">
       <div class="cloud-layer">
         <div class="cloud cloud-1">
@@ -50,7 +50,7 @@
       <div class="sky-horizon-glow"></div>
     </div>
 
-    <!-- Header & Navigation -->
+    <!-- Header & Navigation (Official PVI Insurance & Hong Ngoc Ha Travel logos) -->
     <header class="site-header">
       <div class="header-bar">
         <div class="brand-group">
@@ -61,16 +61,15 @@
             <span style="left:14%;top:44%;width:72%;height:46%"></span>
           </div>
           <a class="brand-link" href="https://www.pvi.com.vn/" target="_blank" rel="noopener" title="Bảo hiểm PVI">
-            <img class="logo-pvi" src="./assets/pvi-logo.svg" alt="Bảo hiểm PVI" />
+            <img class="logo-pvi" src="./assets/pvi-logo.png" alt="Bảo hiểm PVI" />
           </a>
           <span class="brand-divider" aria-hidden="true"></span>
           <a class="brand-link" href="https://hongngocha.com/" target="_blank" rel="noopener" title="Hồng Ngọc Hà Travel">
-            <img class="logo-hnh" src="./assets/hnh-logo.svg" alt="Hồng Ngọc Hà Travel" />
+            <img class="logo-hnh" src="./assets/hnh-logo.png" alt="Hồng Ngọc Hà Travel" />
           </a>
         </div>
 
         <nav id="nav-desktop" class="nav-desktop" aria-label="Điều hướng chính"></nav>
-        <div id="header-cta-wrap"></div>
       </div>
 
       <!-- Compact Scrollable Pill Navigation (Tablet / Mobile) -->
@@ -86,25 +85,7 @@
     <main id="deck-main" class="deck-main"></main>
   </div>
 
-  <!-- Modal when PDF file is not yet placed inside ./assets/ -->
-  <div id="pdf-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
-    <div class="modal-card">
-      <h3 id="pdf-modal-title">Gắn file Quy tắc bảo hiểm PDF</h3>
-      <p>
-        Toàn bộ nội dung <strong>Quy tắc Bảo hiểm Du lịch quốc tế PVI GoTrip</strong> (Quyết định số 491/QĐ-PVIBH ngày 27/06/2025, kèm Phụ lục 1) đã được trình bày đầy đủ ngay trên trang này.
-      </p>
-      <p>
-        Để kích hoạt nút tải PDF trực tiếp khi triển khai, hãy chép file PDF của bạn vào đường dẫn sau và đổi <code>pdfReady: true</code> trong <code>data.js</code>:
-      </p>
-      <code class="modal-code">pvi-gotrip/assets/Quy-tac-bao-hiem-PVI-GoTrip.pdf</code>
-      <div class="modal-actions">
-        <button type="button" class="pager-btn" data-goto="quyen-loi">Xem quyền lợi</button>
-        <button type="button" class="pager-btn is-primary" data-action="close-pdf-modal">Đóng</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="./data.js?v=3"></script>
-  <script src="./app.js?v=3"></script>
+  <script src="./data.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
