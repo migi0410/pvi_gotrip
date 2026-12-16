@@ -34,7 +34,7 @@ window.GOTRIP_CONFIG = {
     }
   ],
   policyEmail: 'hnh.support@pvi.com.vn',
-  claimEmail: 'baohiempvi@pvi.com.vn',
+  claimEmail: 'claim.vn@iglooinsure.com',
   insurerUnitName: 'Công ty Bảo hiểm PVI TP. Hồ Chí Minh',
   insurerUnitDesc: 'Chương trình Bảo hiểm du lịch quốc tế PVI GoTrip được phân phối qua Hồng Ngọc Hà Travel và cung cấp bởi Bảo hiểm PVI.'
 };
