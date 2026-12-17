@@ -583,9 +583,9 @@
 
           <div class="offline-aside">
             <div class="offline-card">
-              <div class="offline-card-title">Tiếp nhận thông báo &amp; hướng dẫn hồ sơ</div>
+              <div class="offline-card-title">Tiếp nhận thông báo &amp; biểu mẫu hồ sơ</div>
               <p class="offline-card-text">
-                Hiện tại, hồ sơ bồi thường Bảo hiểm du lịch quốc tế <strong>PVI GoTrip</strong> được <strong>Bảo hiểm PVI</strong> tiếp nhận và giải quyết theo hình thức <strong>nộp hồ sơ bản gốc / bản sao hợp lệ</strong> (trực tiếp hoặc chuyển phát nhanh). Quý khách có thể tải biểu mẫu <strong>Giấy yêu cầu trả tiền bảo hiểm (YCBT)</strong> &amp; <strong>Bản tường trình tai nạn (TTTN)</strong> tại <a href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">PVI Care</a> hoặc liên hệ tổng đài để được hướng dẫn:
+                Hiện tại, hồ sơ bồi thường Bảo hiểm du lịch quốc tế <strong>PVI GoTrip</strong> được <strong>Bảo hiểm PVI</strong> tiếp nhận và giải quyết theo hình thức <strong>nộp hồ sơ bản gốc / bản sao hợp lệ</strong> (trực tiếp hoặc chuyển phát nhanh). Quý khách có thể tải trực tiếp các biểu mẫu dưới đây hoặc liên hệ tổng đài để được hướng dẫn:
               </p>
               <div class="offline-contact-pills">
                 ${CONFIG.hotlines
@@ -596,9 +596,26 @@
                 <a class="offline-contact-pill is-sos" href="${escapeHtml(CONFIG.sosHotline.href)}">${icon('phone', 14, 2)}<span>SOS 24/7: ${escapeHtml(CONFIG.sosHotline.display)}</span></a>
                 <a class="offline-contact-pill" href="mailto:${escapeHtml(CONFIG.claimEmail)}">${icon('mail', 14, 2)}<span>${escapeHtml(CONFIG.claimEmail)}</span></a>
               </div>
+              <div class="claim-files-wrap">
+                <div class="claim-files-label">Biểu mẫu &amp; hướng dẫn tải trực tiếp</div>
+                <div class="claim-files-list">
+                  ${CONFIG.claimFiles
+                    .map(
+                      (f) => `
+                    <a class="claim-file-row" href="${escapeHtml(f.url)}" download="${escapeHtml(f.fileName)}">
+                      <span class="claim-file-left">
+                        ${icon('download', 15, 2)}
+                        <span>${escapeHtml(f.label)}</span>
+                      </span>
+                      <span class="claim-file-ext${f.ext === 'PDF' ? ' is-pdf' : ''}">${escapeHtml(f.ext)}</span>
+                    </a>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
               <div class="offline-actions">
-                <a class="pager-btn is-primary" href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">Tải mẫu YCBT &amp; TTTN &rarr;</a>
-                <button type="button" class="pager-btn" data-subtab="claimTab" data-val="chung-tu">Danh mục chứng từ</button>
+                <button type="button" class="pager-btn is-primary" data-subtab="claimTab" data-val="chung-tu">Xem danh mục chứng từ &rarr;</button>
                 <a class="pager-btn" href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Quy tắc PDF</a>
               </div>
             </div>
@@ -656,7 +673,12 @@
             .join('')}
         </div>
         <div class="section-footnote">
-          <strong>Lưu ý kiểm tra &amp; hoàn thiện hồ sơ:</strong> Bảo hiểm PVI sẽ kiểm tra sơ bộ hồ sơ thuộc phạm vi bảo hiểm trước khi hướng dẫn Quý khách hoàn thiện, bổ sung chứng từ hoặc dịch thuật công chứng theo Quy tắc bảo hiểm (nếu cần). Tải mẫu Giấy YCBT &amp; Bản tường trình tai nạn tại <a href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">PVI Care</a>.
+          <strong>Lưu ý kiểm tra &amp; hoàn thiện hồ sơ:</strong> Bảo hiểm PVI sẽ kiểm tra sơ bộ hồ sơ thuộc phạm vi bảo hiểm trước khi hướng dẫn Quý khách hoàn thiện, bổ sung chứng từ hoặc dịch thuật công chứng theo Quy tắc bảo hiểm (nếu cần). Tải biểu mẫu đính kèm:
+          ${CONFIG.claimFiles
+            .map(
+              (f) => `<a href="${escapeHtml(f.url)}" download="${escapeHtml(f.fileName)}">${escapeHtml(f.shortLabel)} (${escapeHtml(f.ext)})</a>`
+            )
+            .join(' &middot; ')}.
         </div>
       `;
     }
@@ -843,9 +865,16 @@
               ${icon('mail', 16, 1.85)}
               <a href="mailto:${escapeHtml(CONFIG.claimEmail)}">${escapeHtml(CONFIG.claimEmail)}</a>
             </div>
-            <div class="contact-form-link">
-              ${icon('download', 15, 1.9)}
-              <a href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">Tải mẫu Giấy YCBT &amp; Bản tường trình tai nạn (PVI Care)</a>
+            <div class="contact-downloads">
+              <div class="contact-downloads-label">Tải biểu mẫu &amp; hướng dẫn:</div>
+              <div class="contact-downloads-row">
+                ${CONFIG.claimFiles
+                  .map(
+                    (f) =>
+                      `<a class="contact-dl-chip" href="${escapeHtml(f.url)}" download="${escapeHtml(f.fileName)}">${icon('download', 13, 2)}<span>${escapeHtml(f.shortLabel)}</span></a>`
+                  )
+                  .join('')}
+              </div>
             </div>
           </div>
         </div>

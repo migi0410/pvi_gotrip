@@ -2728,25 +2728,42 @@ body.is-panel-view .plane-flight {
   margin-bottom: 3px;
 }
 
-.contact-form-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-top: 10px;
+.contact-downloads {
+  padding-top: 12px;
   margin-top: 2px;
   border-top: 1px solid var(--divider);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--navy);
 }
 
-.contact-form-link a {
+.contact-downloads-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.contact-downloads-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.contact-dl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-tint);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 600;
   text-decoration: none;
-  color: var(--navy);
+  transition: background 150ms ease, color 150ms ease;
 }
 
-.contact-form-link a:hover {
-  text-decoration: underline;
+.contact-dl-chip:hover {
+  background: #dce3f6;
+  color: var(--navy-hover);
 }
 
 .attribution-card {
@@ -2968,6 +2985,77 @@ body.is-panel-view .plane-flight {
 .offline-contact-pill.is-sos:hover {
   background: rgba(215, 25, 32, 0.18);
   color: #991b1b;
+}
+
+.claim-files-wrap {
+  margin-bottom: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+}
+
+.claim-files-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 9px;
+}
+
+.claim-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.claim-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(233, 237, 248, 0.55);
+  border: 1px solid rgba(29, 53, 131, 0.14);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.claim-file-row:hover {
+  background: var(--navy-tint);
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.claim-file-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.claim-file-left svg {
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.claim-file-ext {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(29, 53, 131, 0.12);
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.claim-file-ext.is-pdf {
+  background: rgba(215, 25, 32, 0.12);
+  color: #b91c1c;
 }
 
 .offline-actions {
