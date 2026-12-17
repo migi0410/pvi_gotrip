@@ -564,7 +564,7 @@ body.is-panel-view .plane-flight {
 .hero-highlights {
   margin-top: clamp(28px, 4.6vh, 46px);
   width: 100%;
-  max-width: 900px;
+  max-width: 980px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2.4vw, 32px);
@@ -2714,6 +2714,41 @@ body.is-panel-view .plane-flight {
   text-decoration: underline;
 }
 
+.hotline-row.is-sos {
+  background: rgba(215, 25, 32, 0.22);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.hotline-sos-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fde68a;
+  margin-bottom: 3px;
+}
+
+.contact-form-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  margin-top: 2px;
+  border-top: 1px solid var(--divider);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.contact-form-link a {
+  text-decoration: none;
+  color: var(--navy);
+}
+
+.contact-form-link a:hover {
+  text-decoration: underline;
+}
+
 .attribution-card {
   margin-top: 16px;
   background: rgba(255, 255, 255, 0.84);
@@ -2811,9 +2846,17 @@ body.is-panel-view .plane-flight {
 }
 
 .sob-table .col-scope {
-  width: 165px;
+  width: 195px;
   text-align: right;
   white-space: nowrap;
+}
+
+.scope-subnote {
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  white-space: normal;
 }
 
 /* Offline Claims Layout (03 / 07) */
@@ -2915,6 +2958,16 @@ body.is-panel-view .plane-flight {
 .offline-contact-pill:hover {
   background: #dce3f6;
   color: var(--navy-hover);
+}
+
+.offline-contact-pill.is-sos {
+  background: rgba(215, 25, 32, 0.1);
+  color: #b91c1c;
+}
+
+.offline-contact-pill.is-sos:hover {
+  background: rgba(215, 25, 32, 0.18);
+  color: #991b1b;
 }
 
 .offline-actions {

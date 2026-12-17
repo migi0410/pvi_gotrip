@@ -330,7 +330,10 @@
                 <td class="col-num"><span class="num-circle">${escapeHtml(item.num)}</span></td>
                 <td class="col-name"><strong>${escapeHtml(item.title)}</strong></td>
                 <td class="col-desc">${escapeHtml(item.summary)}</td>
-                <td class="col-scope"><span class="scope-tag${item.scope === 'roundtrip' ? ' is-roundtrip' : ''}">${escapeHtml(item.scopeLabel)}</span></td>
+                <td class="col-scope">
+                  <span class="scope-tag${item.scope === 'roundtrip' ? ' is-roundtrip' : ''}">${escapeHtml(item.scopeLabel)}</span>
+                  ${item.scopeNote ? `<div class="scope-subnote">${escapeHtml(item.scopeNote)}</div>` : ''}
+                </td>
               </tr>
             `
               )
@@ -582,7 +585,7 @@
             <div class="offline-card">
               <div class="offline-card-title">Tiếp nhận thông báo &amp; hướng dẫn hồ sơ</div>
               <p class="offline-card-text">
-                Hiện tại, hồ sơ bồi thường Bảo hiểm du lịch quốc tế <strong>PVI GoTrip</strong> được <strong>Bảo hiểm PVI</strong> tiếp nhận và giải quyết theo hình thức <strong>nộp hồ sơ bản gốc / bản sao hợp lệ</strong> (trực tiếp hoặc chuyển phát nhanh). Khi phát sinh sự cố, Quý khách vui lòng liên hệ tổng đài hỗ trợ để nhận mẫu Giấy yêu cầu trả tiền bảo hiểm và địa chỉ nộp hồ sơ:
+                Hiện tại, hồ sơ bồi thường Bảo hiểm du lịch quốc tế <strong>PVI GoTrip</strong> được <strong>Bảo hiểm PVI</strong> tiếp nhận và giải quyết theo hình thức <strong>nộp hồ sơ bản gốc / bản sao hợp lệ</strong> (trực tiếp hoặc chuyển phát nhanh). Quý khách có thể tải biểu mẫu <strong>Giấy yêu cầu trả tiền bảo hiểm (YCBT)</strong> &amp; <strong>Bản tường trình tai nạn (TTTN)</strong> tại <a href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">PVI Care</a> hoặc liên hệ tổng đài để được hướng dẫn:
               </p>
               <div class="offline-contact-pills">
                 ${CONFIG.hotlines
@@ -590,20 +593,21 @@
                     (h) => `<a class="offline-contact-pill" href="${escapeHtml(h.href)}">${icon('phone', 14, 2)}<span>${escapeHtml(h.display)}</span></a>`
                   )
                   .join('')}
+                <a class="offline-contact-pill is-sos" href="${escapeHtml(CONFIG.sosHotline.href)}">${icon('phone', 14, 2)}<span>SOS 24/7: ${escapeHtml(CONFIG.sosHotline.display)}</span></a>
                 <a class="offline-contact-pill" href="mailto:${escapeHtml(CONFIG.claimEmail)}">${icon('mail', 14, 2)}<span>${escapeHtml(CONFIG.claimEmail)}</span></a>
               </div>
               <div class="offline-actions">
-                <button type="button" class="pager-btn is-primary" data-subtab="claimTab" data-val="chung-tu">Xem danh mục chứng từ &rarr;</button>
-                <a class="pager-btn" href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Tải Quy tắc PDF</a>
+                <a class="pager-btn is-primary" href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">Tải mẫu YCBT &amp; TTTN &rarr;</a>
+                <button type="button" class="pager-btn" data-subtab="claimTab" data-val="chung-tu">Danh mục chứng từ</button>
+                <a class="pager-btn" href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Quy tắc PDF</a>
               </div>
             </div>
 
             <div class="offline-dark-card">
               <div class="offline-dark-eyebrow">LƯU Ý QUAN TRỌNG</div>
               <ul class="offline-dark-list">
-                <li><strong>Cứu trợ &amp; bảo lãnh viện phí:</strong> Với trường hợp cần vận chuyển y tế cấp cứu, hồi hương hoặc điều trị nội trú dự kiến <strong>trên 2.000 USD / 50.000.000 VNĐ</strong>, cần liên hệ Công ty cứu trợ để Bảo hiểm PVI ủy quyền trước khi thu xếp dịch vụ.</li>
-                <li><strong>Mốc 24 giờ:</strong> Trình báo Hãng vận chuyển / Công an trong vòng 24 giờ khi mất hành lý hoặc giấy tờ tùy thân; nhập viện nội trú trong 24 giờ sau khi nhập cảnh trở về Việt Nam nếu cần điều trị tiếp.</li>
-                <li><strong>Ngôn ngữ chứng từ:</strong> Chứng từ y tế, chứng từ thanh toán nước ngoài không phải tiếng Anh cần dịch thuật có công chứng sang tiếng Việt gửi kèm hồ sơ.</li>
+                <li><strong>Cứu trợ &amp; bảo lãnh viện phí:</strong> Với trường hợp cần vận chuyển y tế cấp cứu, hồi hương hoặc điều trị nội trú ở nước ngoài thuộc phạm vi bảo hiểm có chi phí dự kiến <strong>trên 2.500 USD</strong>, vui lòng liên hệ ngay Tổng đài cứu trợ toàn cầu <strong>SOS 24/7: ${escapeHtml(CONFIG.sosHotline.display)}</strong> để Bảo hiểm PVI ủy quyền trước khi thu xếp dịch vụ.</li>
+                <li><strong>Mốc 24 giờ:</strong> Trình báo tổn thất hành lý, giấy tờ tùy thân trong vòng 24 giờ theo quy định hoặc nhập viện trong vòng 24 giờ kể từ khi nhập cảnh trở về Việt Nam đối với quyền lợi điều trị tiếp tại Việt Nam.</li>
               </ul>
             </div>
           </div>
@@ -611,7 +615,7 @@
       `;
     } else {
       const cats = [
-        { id: 'all', label: 'Tất cả (16)' },
+        { id: 'all', label: `Tất cả (${DATA.claimDocuments.length})` },
         { id: 'chung', label: 'Hồ sơ chung' },
         { id: 'yte', label: 'Y tế & Tai nạn' },
         { id: 'chuyendi', label: 'Hủy / Trễ chuyến' },
@@ -652,7 +656,7 @@
             .join('')}
         </div>
         <div class="section-footnote">
-          <strong>Lưu ý về ngôn ngữ &amp; làm rõ chứng từ:</strong> Chứng từ y tế, chứng từ thanh toán phát sinh ở nước ngoài <strong>không phải tiếng Anh</strong> phải được dịch thuật có công chứng ra tiếng Việt (chi phí do Người được bảo hiểm chịu). Bảo hiểm PVI có quyền yêu cầu làm rõ hoặc bổ sung thông tin khi cần thiết (chi phí bổ sung do Người được bảo hiểm/Người thụ hưởng chịu).
+          <strong>Lưu ý kiểm tra &amp; hoàn thiện hồ sơ:</strong> Bảo hiểm PVI sẽ kiểm tra sơ bộ hồ sơ thuộc phạm vi bảo hiểm trước khi hướng dẫn Quý khách hoàn thiện, bổ sung chứng từ hoặc dịch thuật công chứng theo Quy tắc bảo hiểm (nếu cần). Tải mẫu Giấy YCBT &amp; Bản tường trình tai nạn tại <a href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">PVI Care</a>.
         </div>
       `;
     }
@@ -709,10 +713,10 @@
      ======================================================================== */
   function renderTerms() {
     const hnhPrivacyHtml = CONFIG.hnhPrivacyUrl
-      ? `<a href="${escapeHtml(CONFIG.hnhPrivacyUrl)}" target="_blank" rel="noopener">Chính sách bảo mật của Hồng Ngọc Hà Travel</a>`
-      : 'Chính sách bảo mật của Hồng Ngọc Hà Travel';
+      ? `<a href="${escapeHtml(CONFIG.hnhPrivacyUrl)}" target="_blank" rel="noopener">Chính sách bảo mật của Hồng Ngọc Hà</a>`
+      : 'Chính sách bảo mật của Hồng Ngọc Hà';
 
-    const privacyClauseHtml = `Đồng ý để Bảo hiểm PVI và Công ty cứu trợ toàn cầu xử lý dữ liệu cá nhân (bao gồm thông tin sức khỏe, hồ sơ y tế khi phát sinh sự kiện bảo hiểm) theo <a href="${escapeHtml(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Chính sách bảo vệ dữ liệu cá nhân của Bảo hiểm PVI</a> và ${hnhPrivacyHtml}.`;
+    const privacyClauseHtml = `Đồng ý để Bảo hiểm PVI / Công ty cứu trợ toàn cầu và đơn vị phối hợp giải quyết bồi thường xử lý dữ liệu cá nhân cho mục đích xác minh thông tin chuyến đi, giải quyết quyền lợi và chi trả tiền bảo hiểm. Việc xử lý dữ liệu cá nhân thực hiện theo <a href="${escapeHtml(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Chính sách bảo vệ dữ liệu cá nhân của Bảo hiểm PVI</a> và ${hnhPrivacyHtml}.`;
 
     const bodyHtml = `
       <p class="section-lead">
@@ -793,12 +797,23 @@
             .map(
               (h) => `
             <div class="hotline-row">
-              <div class="hotline-num">${escapeHtml(h.display)}</div>
+              <div>
+                <div class="hotline-num">${escapeHtml(h.display)}</div>
+                ${h.note ? `<div class="hotline-meta">${escapeHtml(h.note)}</div>` : ''}
+              </div>
               <a class="call-pill" href="${escapeHtml(h.href)}">${icon('phone', 14, 2)}<span>Gọi ngay</span></a>
             </div>
           `
             )
             .join('')}
+          <div class="hotline-row is-sos">
+            <div>
+              <div class="hotline-sos-badge">CỨU TRỢ TOÀN CẦU SOS · 24/7</div>
+              <div class="hotline-num">${escapeHtml(CONFIG.sosHotline.display)}</div>
+              <div class="hotline-meta">${escapeHtml(CONFIG.sosHotline.note)}</div>
+            </div>
+            <a class="call-pill" href="${escapeHtml(CONFIG.sosHotline.href)}">${icon('phone', 14, 2)}<span>Gọi SOS</span></a>
+          </div>
         </div>
 
         <div class="contact-stack">
@@ -827,6 +842,10 @@
             <div class="email-line">
               ${icon('mail', 16, 1.85)}
               <a href="mailto:${escapeHtml(CONFIG.claimEmail)}">${escapeHtml(CONFIG.claimEmail)}</a>
+            </div>
+            <div class="contact-form-link">
+              ${icon('download', 15, 1.9)}
+              <a href="${escapeHtml(CONFIG.claimFormsUrl)}" target="_blank" rel="noopener">Tải mẫu Giấy YCBT &amp; Bản tường trình tai nạn (PVI Care)</a>
             </div>
           </div>
         </div>

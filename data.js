@@ -1,7 +1,8 @@
 /**
  * Dữ liệu & cấu hình trang giới thiệu sản phẩm Bảo hiểm du lịch quốc tế PVI GoTrip
  * Căn cứ: Quy tắc Bảo hiểm Du lịch quốc tế ban hành theo Quyết định số 491/QĐ-PVIBH
- * ngày 27/06/2025 của Tổng giám đốc Tổng công ty Bảo hiểm PVI (kèm Phụ lục 1).
+ * ngày 27/06/2025 của Tổng giám đốc Tổng công ty Bảo hiểm PVI (kèm Phụ lục 1)
+ * và chương trình PVI GoTrip phân phối qua Hồng Ngọc Hà Travel.
  */
 
 window.GOTRIP_CONFIG = {
@@ -13,6 +14,9 @@ window.GOTRIP_CONFIG = {
   // Điền đường dẫn Chính sách bảo mật khách hàng của Hồng Ngọc Hà Travel khi có
   hnhPrivacyUrl: '',
 
+  // Đường dẫn tải biểu mẫu Giấy yêu cầu bồi thường (YCBT) & Bản tường trình tai nạn (TTTN)
+  claimFormsUrl: 'https://www.pvicare.vn/trang-chu',
+
   // Tài liệu PDF Quy tắc bảo hiểm
   pdfUrl: './assets/Quy-tac-bao-hiem-PVI-GoTrip.pdf',
   pdfFileName: 'Quy-tac-bao-hiem-PVI-GoTrip.pdf',
@@ -22,17 +26,26 @@ window.GOTRIP_CONFIG = {
   planeImageUrl: 'https://www.pvi.com.vn/baohiemflycare/assets/plane.png',
   planeFallbackUrl: './assets/plane.svg',
 
-  // Thông tin liên hệ (PVI TP.HCM & Hồng Ngọc Hà Travel — chỉnh tại đây khi cần cập nhật)
+  // Thông tin liên hệ (Bảo hiểm PVI TP.HCM, SOS 24/7 & Hồng Ngọc Hà Travel)
   hotlines: [
     {
       display: '091 548 2898',
-      href: 'tel:+84915482898'
+      href: 'tel:+84915482898',
+      note: 'Hỗ trợ tra cứu quyền lợi & hồ sơ'
     },
     {
       display: '028 3824 6421',
-      href: 'tel:+842838246421'
+      href: 'tel:+842838246421',
+      note: 'Tổng đài hỗ trợ khách hàng'
     }
   ],
+  sosHotline: {
+    display: '(+84) 28 3999 8110',
+    displayWithHours: '(+84) 28 3999 8110 (24/7)',
+    href: 'tel:+842839998110',
+    label: 'Tổng đài cứu trợ toàn cầu SOS (24/7)',
+    note: 'Cấp cứu y tế, hồi hương & bảo lãnh viện phí > 2.500 USD'
+  },
   policyEmail: 'hnh.support@pvi.com.vn',
   claimEmail: 'claim.vn@iglooinsure.com',
   insurerUnitName: 'Công ty Bảo hiểm PVI TP. Hồ Chí Minh',
@@ -59,13 +72,13 @@ window.GOTRIP_DATA = {
     },
     {
       icon: 'globe',
-      title: 'TỪ 07 NGÀY TUỔI · ĐẾN 185 NGÀY',
+      title: 'THỜI HẠN TỐI ĐA 185 NGÀY',
       desc: 'Hoàn 100% phí nếu bị từ chối Visa'
     },
     {
       icon: 'heart-pulse',
-      title: 'CHI TRẢ TRONG 15 NGÀY',
-      desc: 'Bảo lãnh viện phí > 2.000 USD / 50 triệu'
+      title: 'CHI TRẢ TRONG 15 NGÀY LÀM VIỆC',
+      desc: 'Bảo lãnh viện phí khi chi phí > 2.500 USD'
     }
   ],
 
@@ -82,15 +95,15 @@ window.GOTRIP_DATA = {
       featured: false,
       icon: 'calendar',
       eyebrow: 'THỜI HẠN BẢO HIỂM',
-      value: 'Đến 185 ngày',
-      sub: '/ chuyến · Hợp đồng năm ≤ 90 ngày / chuyến'
+      value: 'Tối đa 185 ngày',
+      sub: 'Thời hạn tối đa hành trình cho mỗi chuyến đi (đơn chuyến)'
     },
     {
       featured: false,
       icon: 'hospital',
       eyebrow: 'BẢO LÃNH VIỆN PHÍ',
-      value: '> 2.000 USD',
-      sub: 'hoặc > 50.000.000 VNĐ (nội trú, khứ hồi)'
+      value: '> 2.500 USD',
+      sub: 'Điều trị nội trú ở nước ngoài thuộc phạm vi bảo hiểm (chuyến khứ hồi)'
     }
   ],
 
@@ -100,63 +113,63 @@ window.GOTRIP_DATA = {
       title: 'Bảo hiểm Tai nạn cá nhân',
       scope: 'both',
       scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả toàn bộ Số tiền bảo hiểm khi tử vong hoặc thương tật vĩnh viễn do tai nạn thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi (trong vòng 01 năm kể từ ngày tai nạn).'
+      summary: 'Chi trả Số tiền bảo hiểm khi Người được bảo hiểm tử vong hoặc thương tật vĩnh viễn (theo các mục liệt kê trong Quy tắc bảo hiểm) do tai nạn thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi (đối với Người được bảo hiểm trên 75 tuổi: giới hạn 50% Số tiền bảo hiểm).'
     },
     {
       num: '02',
       title: 'Tử vong do nguyên nhân khác (trừ tai nạn)',
       scope: 'both',
       scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả toàn bộ Số tiền bảo hiểm ghi trên Hợp đồng / Giấy chứng nhận bảo hiểm khi tử vong do nguyên nhân khác (trừ tai nạn) thuộc phạm vi bảo hiểm.'
+      summary: 'Chi trả toàn bộ Số tiền bảo hiểm ghi trên Hợp đồng / Giấy chứng nhận bảo hiểm khi Người được bảo hiểm tử vong do các nguyên nhân khác (trừ tai nạn) thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi (không áp dụng đối với Người được bảo hiểm trên 75 tuổi).'
     },
     {
       num: '03',
       title: 'Bảo hiểm Chi phí y tế',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả chi phí y tế cần thiết, hợp lý theo chỉ định của Bác sĩ (gồm điều trị tiếp tối đa 30 ngày ở nước ngoài và nội trú tối đa 30 ngày tại Việt Nam nếu nhập viện trong 24 giờ sau khi nhập cảnh).'
+      summary: 'Chi trả chi phí y tế cần thiết và hợp lý để điều trị thương tật do tai nạn và/hoặc ốm đau, bệnh tật xảy ra trong Chuyến đi. Mở rộng chi phí điều trị tiếp theo tại Việt Nam trong vòng 30 ngày kể từ ngày kết thúc Chuyến đi, với điều kiện việc điều trị này là hậu quả trực tiếp của ốm đau, bệnh tật hoặc thương tật thân thể do tai nạn xảy ra trong Chuyến đi và Người được bảo hiểm phải nhập viện trong vòng 24 giờ sau khi nhập cảnh trở về Việt Nam theo chỉ định của Bác sĩ (đối với Người được bảo hiểm trên 75 tuổi: giới hạn 50% Số tiền bảo hiểm).'
     },
     {
       num: '04',
       title: 'Trợ cấp nằm viện tại nước ngoài',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả trợ cấp cho mỗi ngày điều trị nội trú ở nước ngoài theo chỉ định của Bác sĩ (trong vòng 30 ngày kể từ ngày xảy ra tai nạn hoặc phát sinh ốm đau, bệnh tật).'
+      summary: 'Chi trả trợ cấp cho mỗi ngày điều trị nội trú ở nước ngoài theo chỉ định của Bác sĩ (tối đa 15 ngày).'
     },
     {
       num: '05',
       title: 'Vận chuyển y tế cấp cứu',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Công ty cứu trợ (sau khi có ủy quyền của Bảo hiểm PVI) thu xếp vận chuyển cấp cứu tới bệnh viện gần nhất có điều kiện điều trị hợp lý, bao gồm 01 người đi cùng (vé phổ thông).'
+      summary: 'Trong trường hợp Người được bảo hiểm bị ốm đau, bệnh tật hoặc thương tật thân thể do tai nạn xảy ra trong Chuyến đi, thuộc tình trạng khẩn cấp, Bảo hiểm PVI / Công ty cứu trợ sẽ thực hiện việc vận chuyển cấp cứu Người được bảo hiểm tới một bệnh viện gần nhất trong phạm vi lãnh thổ quy định trong Hợp đồng / Giấy chứng nhận bảo hiểm có phương tiện điều trị hợp lý.'
     },
     {
       num: '06',
       title: 'Hồi hương',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Công ty cứu trợ (sau khi có ủy quyền của Bảo hiểm PVI) thu xếp đưa Người được bảo hiểm trở về nơi cư trú tại Việt Nam trong tình trạng khẩn cấp, gồm 01 người đi cùng (vé phổ thông).'
+      summary: 'Trong trường hợp Bác sĩ điều trị và/hoặc Công ty cứu trợ đánh giá sức khỏe của Người được bảo hiểm trong tình trạng khẩn cấp, Bảo hiểm PVI / Công ty cứu trợ sẽ thu xếp hồi hương cho Người được bảo hiểm trở về nơi cư trú của Người được bảo hiểm tại Việt Nam.'
     },
     {
       num: '07',
       title: 'Chi phí mai táng và Hồi hương thi hài',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả chi phí mai táng thực tế và thu xếp vận chuyển thi hài về Việt Nam hoặc Quê hương nếu tử vong trong vòng 30 ngày do tai nạn hoặc ốm đau, bệnh tật thuộc phạm vi bảo hiểm.'
+      summary: 'Chi trả chi phí mai táng và thu xếp vận chuyển thi hài về Việt Nam hoặc Quê hương nếu tử vong do tai nạn hoặc ốm đau, bệnh tật thuộc phạm vi bảo hiểm.'
     },
     {
       num: '08',
       title: 'Thăm bệnh nhân ở nước ngoài',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Thanh toán 01 vé khứ hồi hạng phổ thông cho 01 người thân sang thăm nếu phải nằm viện nội trú trên 07 ngày liên tục, không thể vận chuyển cấp cứu/hồi hương và không có người trên 18 tuổi đi cùng.'
+      summary: 'Thanh toán 01 vé vận chuyển khứ hồi hạng phổ thông cho 01 người thân sang thăm khi Người được bảo hiểm phải nằm viện điều trị nội trú trên 07 ngày liên tục do thương tật hoặc ốm đau, bệnh tật thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi, không thể vận chuyển cấp cứu/hồi hương và không có người trên 18 tuổi đi cùng.'
     },
     {
       num: '09',
       title: 'Đưa trẻ em hồi hương',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả chi phí ăn ở phát sinh và vận chuyển hồi hương (vé phổ thông) cho trẻ em dưới 14 tuổi đi cùng nếu không còn người chăm sóc ở nước ngoài do Người được bảo hiểm nằm viện hoặc tử vong.'
+      summary: 'Chi trả chi phí ăn ở phát sinh và vận chuyển hồi hương (vé hạng phổ thông) cho trẻ em dưới 14 tuổi đi cùng nếu không còn người chăm sóc ở nước ngoài do Người được bảo hiểm phải nằm viện hoặc tử vong.'
     }
   ],
 
@@ -201,7 +214,7 @@ window.GOTRIP_DATA = {
       title: 'Bảo lãnh viện phí',
       scope: 'roundtrip',
       scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Công ty cứu trợ (có ủy quyền của Bảo hiểm PVI) bảo lãnh và chi trả chi phí điều trị nội trú ở nước ngoài dự kiến trên 2.000 USD hoặc 50.000.000 VNĐ.'
+      summary: 'Công ty cứu trợ (có ủy quyền của Bảo hiểm PVI) bảo lãnh và chi trả chi phí điều trị nội trú ở nước ngoài thuộc phạm vi bảo hiểm có chi phí dự kiến trên 2.500 USD.'
     }
   ],
 
@@ -209,61 +222,62 @@ window.GOTRIP_DATA = {
     {
       num: '01',
       title: 'Rút ngắn hay hủy chuyến đi',
-      scope: 'mixed',
-      scopeLabel: 'Rút ngắn: Chỉ khứ hồi',
-      summary: 'Chi trả chi phí đi lại/chỗ ở chưa sử dụng không được hoàn lại khi hủy chuyến (hiệu lực từ ngày cấp đơn hoặc ngày thứ 60 trước ngày đi) hoặc chi phí phát sinh khi rút ngắn chuyến đi.'
+      scope: 'both',
+      scopeLabel: 'Một chiều & Khứ hồi',
+      scopeNote: 'Rút ngắn: Chỉ khứ hồi',
+      summary: 'Chi trả chi phí đi lại và/hoặc chỗ ở chưa sử dụng, không được hoàn lại khi hủy hoặc rút ngắn chuyến đi, hoặc chi phí đi lại tăng thêm do phải thay thế phương tiện vận chuyển khi rút ngắn chuyến đi vì các nguyên nhân thuộc phạm vi bảo hiểm. Quyền lợi hủy chuyến đi có hiệu lực từ ngày cấp đơn hoặc ngày thứ 60 trước ngày khởi hành đầu tiên, tùy thời điểm nào đến sau.'
     },
     {
       num: '02',
       title: 'Chuyến đi bị trì hoãn',
       scope: 'both',
-      scopeLabel: 'Theo GCNBH',
-      summary: 'Chi trả theo mỗi khoảng giờ liên tục bị trì hoãn/hủy khởi hành do thời tiết xấu, đình công, cướp phương tiện hoặc lỗi kỹ thuật (có xác nhận văn bản của Hãng vận chuyển).'
+      scopeLabel: 'Một chiều & Khứ hồi',
+      summary: 'Chi trả cho mỗi 08 giờ liên tục bị trì hoãn hoặc hủy khởi hành do thời tiết xấu, bãi công, đình công, cướp phương tiện giao thông, lỗi máy móc hoặc kỹ thuật của phương tiện vận chuyển, hoàn toàn ngoài khả năng kiểm soát của Người được bảo hiểm và có xác nhận bằng văn bản của Hãng vận chuyển.'
     },
     {
       num: '03',
       title: 'Lỡ nối chuyến',
       scope: 'both',
-      scopeLabel: 'Theo GCNBH',
-      summary: 'Chi trả theo mỗi khoảng giờ liên tục bị trễ do lỡ phương tiện nối tiếp tại điểm chuyển tiếp (không chi trả đồng thời với Chuyến đi bị trì hoãn cho cùng một sự việc).'
+      scopeLabel: 'Một chiều & Khứ hồi',
+      summary: 'Chi trả cho mỗi 08 giờ liên tục bị trễ do lỡ phương tiện vận chuyển nối tiếp tại điểm chuyển tiếp vì phương tiện vận chuyển trước đó đến muộn và không thể thu xếp phương tiện vận chuyển nối tiếp khác. Không chi trả đồng thời quyền lợi Chuyến đi bị trì hoãn và Lỡ nối chuyến cho cùng một sự việc.'
     },
     {
       num: '04',
       title: 'Nhận hành lý chậm',
       scope: 'both',
-      scopeLabel: 'Không áp dụng chiều về',
-      summary: 'Chi trả theo mỗi khoảng giờ liên tục chậm hành lý ký gửi tại Nơi đến (có Biên bản bất thường hành lý PIR; không áp dụng cho chuyến trở về Việt Nam).'
+      scopeLabel: 'Một chiều & Khứ hồi',
+      scopeNote: 'Không áp dụng chiều về',
+      summary: 'Chi trả cho mỗi 08 giờ liên tục nhận hành lý ký gửi chậm do Hãng vận chuyển, tính từ thời điểm Người được bảo hiểm tới Nơi đến theo lịch trình, có xác nhận bằng văn bản của Hãng vận chuyển hoặc Công ty du lịch thu xếp chuyến đi theo quy định. Không áp dụng cho chuyến đi trở về nơi xuất phát và không chi trả đồng thời với quyền lợi Hành lý và vật dụng cá nhân mang theo cho cùng một sự kiện bảo hiểm.'
     },
     {
       num: '05',
       title: 'Hành lý và vật dụng cá nhân mang theo',
       scope: 'both',
-      scopeLabel: 'Theo GCNBH',
-      summary: 'Chi trả khi bị trộm cắp hoặc mất mát, thiệt hại thuộc trách nhiệm Hãng vận chuyển (trình báo trong 24 giờ; không khấu hao đồ mới dùng dưới 12 tháng).'
+      scopeLabel: 'Một chiều & Khứ hồi',
+      summary: 'Chi trả khi hành lý và vật dụng cá nhân bị trộm cắp, hư hại do trộm cắp hoặc mất mát, thiệt hại thuộc trách nhiệm của Hãng vận chuyển trong khi Người được bảo hiểm đang đi trên phương tiện vận chuyển theo lịch trình. Tổn thất phải được trình báo trong vòng 24 giờ kể từ khi phát hiện. Không áp dụng khấu hao đối với món đồ mới sử dụng dưới 12 tháng. Giới hạn 3.000.000 đồng/món đồ.'
     },
     {
       num: '06',
       title: 'Mất giấy tờ tùy thân',
       scope: 'both',
-      scopeLabel: 'Theo GCNBH',
-      summary: 'Chi trả chi phí cấp lại giấy tờ bị mất do cướp/trộm cắp và chi phí di chuyển, trú ngụ hợp lý cho Người được bảo hiểm để làm lại giấy tờ (trình báo Công an trong 24 giờ).'
+      scopeLabel: 'Một chiều & Khứ hồi',
+      summary: 'Chi trả chi phí cấp lại giấy tờ tùy thân bị mất do cướp, trộm cắp, dùng vũ lực, bạo lực hoặc đe dọa dùng bạo lực và các chi phí di chuyển, trú ngụ hợp lý, cần thiết để Người được bảo hiểm xin cấp lại giấy tờ. Tổn thất phải được trình báo với Công an hoặc cơ quan có thẩm quyền trong vòng 24 giờ kể từ khi xảy ra tổn thất và có biên bản xác nhận chính thức.'
     },
     {
       num: '07',
       title: 'Trách nhiệm cá nhân',
       scope: 'both',
-      scopeLabel: 'Theo GCNBH',
-      summary: 'Chi trả các chi phí pháp lý phát sinh do trách nhiệm pháp lý với bên thứ ba về thương tật thân thể hoặc thiệt hại tài sản do tai nạn trong Chuyến đi.'
+      scopeLabel: 'Một chiều & Khứ hồi',
+      summary: 'Chi trả các chi phí pháp lý phát sinh do trách nhiệm pháp lý của Người được bảo hiểm đối với một bên thứ ba về tử vong, thương tật thân thể hoặc thiệt hại tài sản do tai nạn xảy ra trong Chuyến đi.'
     }
   ],
 
   eligibilityChecklist: [
-    'Công dân Việt Nam hoặc người nước ngoài cư trú hợp pháp tại Việt Nam, có độ tuổi từ <strong>07 ngày tuổi trở lên</strong> (tính theo năm dương lịch).',
+    'Công dân Việt Nam hoặc người nước ngoài cư trú hợp pháp tại Việt Nam, có độ tuổi từ <strong>07 ngày tuổi trở lên</strong>.',
     'Trẻ em <strong>dưới 12 tuổi</strong> phải đi cùng một người từ <strong>18 tuổi trở lên</strong>, được ủy quyền hợp pháp và được bảo hiểm trong cùng một Hợp đồng / Giấy chứng nhận bảo hiểm.',
     'Chuyến đi theo lịch trình xuất phát <strong>từ Việt Nam ra nước ngoài</strong> (một chiều hoặc khứ hồi); Bên mua bảo hiểm / Người được bảo hiểm phải thông báo lịch trình cho Bảo hiểm PVI trước khi cấp Hợp đồng / Giấy chứng nhận bảo hiểm.',
     'Bên mua bảo hiểm là tổ chức thành lập và hoạt động hợp pháp tại Việt Nam hoặc cá nhân từ <strong>đủ 18 tuổi trở lên</strong> đang cư trú tại Việt Nam, có năng lực hành vi dân sự đầy đủ.',
-    'Thời hạn bảo hiểm tối đa cho mỗi chuyến đi đơn lẻ là <strong>185 ngày</strong> tính từ ngày bắt đầu thời hạn bảo hiểm trên Hợp đồng / Giấy chứng nhận bảo hiểm.',
-    '<strong>Hợp đồng bảo hiểm năm (01 năm):</strong> bảo hiểm cho các chuyến đi từ Việt Nam ra nước ngoài trong thời hạn hợp đồng, với điều kiện mỗi chuyến đi <strong>không quá 90 ngày / chuyến</strong>.',
+    'Thời hạn bảo hiểm tối đa cho mỗi Chuyến đi là <strong>185 ngày</strong> tính từ ngày bắt đầu thời hạn bảo hiểm trên Hợp đồng / Giấy chứng nhận bảo hiểm (chỉ áp dụng cho hợp đồng đơn chuyến).',
     '<strong>Tự động gia hạn miễn phí tối đa 10 ngày</strong> (chỉ áp dụng chuyến khứ hồi) nếu chuyến đi bị hoãn do các tình huống không lường trước được và ngoài tầm kiểm soát của Người được bảo hiểm.',
     'Mọi dẫn chiếu về thời gian trong Quy tắc bảo hiểm và Hợp đồng / Giấy chứng nhận bảo hiểm đều áp dụng theo <strong>giờ Việt Nam</strong>.'
   ],
@@ -370,16 +384,16 @@ window.GOTRIP_DATA = {
   /* Quy trình bồi thường thực tế (xử lý hồ sơ offline của Bảo hiểm PVI) */
   claimStats: [
     { title: 'Trong 30 ngày', desc: 'Thông báo sự kiện bảo hiểm tới Bảo hiểm PVI' },
-    { title: 'Trong 24 giờ', desc: 'Trình báo mất hành lý/giấy tờ hoặc nhập viện tại Việt Nam' },
-    { title: '01 năm', desc: 'Thời hạn gửi đầy đủ hồ sơ kể từ ngày xảy ra sự kiện' },
-    { title: '15 ngày', desc: 'Bảo hiểm PVI giải quyết và chi trả khi đủ hồ sơ hợp lệ' }
+    { title: 'Trong 24 giờ', desc: 'Trình báo tổn thất hành lý, giấy tờ tùy thân theo quy định hoặc nhập viện trong vòng 24 giờ kể từ khi nhập cảnh trở về Việt Nam đối với quyền lợi điều trị tiếp tại Việt Nam' },
+    { title: '01 năm', desc: 'Thời hạn nộp hồ sơ yêu cầu trả tiền bảo hiểm' },
+    { title: '15 ngày', desc: 'Bảo hiểm PVI giải quyết và chi trả khi hồ sơ đầy đủ hợp lệ' }
   ],
 
   claimSteps: [
     {
       num: '01',
       title: 'Xử lý sự cố & lập biên bản đúng hạn',
-      desc: 'Với trường hợp cấp cứu, vận chuyển y tế, hồi hương hoặc bảo lãnh viện phí nội trú dự kiến trên 2.000 USD (50.000.000 VNĐ), cần liên hệ Công ty cứu trợ để Bảo hiểm PVI ủy quyền trước khi thu xếp dịch vụ. Trường hợp mất mát/hư hại hành lý hoặc mất giấy tờ tùy thân, trình báo Hãng vận chuyển / Công an địa phương trong vòng 24 giờ.'
+      desc: 'Với trường hợp cấp cứu, vận chuyển y tế, hồi hương hoặc bảo lãnh viện phí điều trị nội trú ở nước ngoài thuộc phạm vi bảo hiểm có chi phí dự kiến trên 2.500 USD, cần liên hệ ngay Tổng đài cứu trợ toàn cầu SOS 24/7: (+84) 28 3999 8110 để Bảo hiểm PVI ủy quyền trước khi thu xếp dịch vụ. Trường hợp tổn thất hành lý hoặc mất giấy tờ tùy thân, trình báo Hãng vận chuyển / Công an hoặc cơ quan có thẩm quyền trong vòng 24 giờ theo quy định.'
     },
     {
       num: '02',
@@ -388,8 +402,8 @@ window.GOTRIP_DATA = {
     },
     {
       num: '03',
-      title: 'Hoàn thiện hồ sơ & dịch thuật công chứng (nếu cần)',
-      desc: 'Điền Giấy yêu cầu trả tiền bảo hiểm theo mẫu của Bảo hiểm PVI (có xác nhận của Chủ hợp đồng bảo hiểm) và tập hợp bản gốc hoặc bản sao hợp lệ các chứng từ tương ứng. Chứng từ y tế/thanh toán phát sinh ở nước ngoài không phải tiếng Anh cần dịch thuật có công chứng sang tiếng Việt.'
+      title: 'Hoàn thiện hồ sơ yêu cầu trả tiền bảo hiểm',
+      desc: 'Tải và điền Giấy yêu cầu trả tiền bảo hiểm (kèm Bản tường trình tai nạn nếu có) theo mẫu của Bảo hiểm PVI trên PVI Care, đồng thời tập hợp bản gốc hoặc bản sao hợp lệ các chứng từ tương ứng theo danh mục chứng từ.'
     },
     {
       num: '04',
@@ -399,15 +413,14 @@ window.GOTRIP_DATA = {
     {
       num: '05',
       title: 'Thẩm định hồ sơ & nhận chi trả (trong 15 ngày)',
-      desc: 'Bảo hiểm PVI kiểm tra, xác minh hồ sơ (thông báo nếu cần làm rõ hoặc bổ sung chứng từ), giải quyết và chi trả tiền bảo hiểm trong vòng 15 ngày kể từ ngày nhận được đầy đủ hồ sơ yêu cầu bồi thường hợp lệ.'
+      desc: 'Bảo hiểm PVI kiểm tra, xác minh hồ sơ (thông báo nếu cần làm rõ hoặc bổ sung chứng từ), giải quyết và chi trả tiền bảo hiểm trong vòng 15 ngày khi hồ sơ đầy đủ hợp lệ.'
     }
   ],
 
   claimDocuments: [
-    { id: 'doc-1', cat: 'chung', catLabel: 'Hồ sơ chung', text: 'Giấy yêu cầu trả tiền bảo hiểm (theo mẫu của Bảo hiểm PVI) có xác nhận của Chủ hợp đồng bảo hiểm.' },
+    { id: 'doc-1', cat: 'chung', catLabel: 'Hồ sơ chung', text: 'Giấy yêu cầu trả tiền bảo hiểm (và Bản tường trình tai nạn nếu có) theo mẫu của Bảo hiểm PVI (tải tại PVI Care).' },
     { id: 'doc-2', cat: 'chung', catLabel: 'Hồ sơ chung', text: 'Vé vận chuyển và các chứng từ, hóa đơn, hợp đồng hoặc thỏa thuận khác liên quan đến Chuyến đi / khiếu nại.' },
     { id: 'doc-3', cat: 'chung', catLabel: 'Hồ sơ chung', text: 'Các hóa đơn liên quan đến các chi phí phát sinh theo quy định hiện hành.' },
-    { id: 'doc-4', cat: 'chung', catLabel: 'Hồ sơ chung', text: 'Bản dịch thuật có công chứng ra tiếng Việt (bắt buộc nếu chứng từ y tế, thanh toán nước ngoài không phải tiếng Anh).' },
     { id: 'doc-5', cat: 'yte', catLabel: 'Y tế & Tai nạn', text: 'Biên bản tai nạn có xác nhận của công ty du lịch hoặc chính quyền địa phương hoặc cơ quan công an nơi xảy ra tai nạn.' },
     { id: 'doc-6', cat: 'yte', catLabel: 'Y tế & Tai nạn', text: 'Giấy phép lái xe phù hợp quy định pháp luật (nếu bị tai nạn khi điều khiển phương tiện giao thông).' },
     { id: 'doc-7', cat: 'yte', catLabel: 'Y tế & Tai nạn', text: 'Điều trị nội trú: Giấy ra viện, phiếu điều trị (bản gốc hoặc bản sao hợp lệ) hoặc Báo cáo y tế tương đương của Bệnh viện nước sở tại.' },
@@ -422,81 +435,115 @@ window.GOTRIP_DATA = {
     { id: 'doc-16', cat: 'tuvong', catLabel: 'Tử vong', text: 'Bản gốc hoặc bản sao hợp lệ Giấy chứng tử, biên bản điều tra liên quan (nếu có) và văn bản xác nhận quyền thừa kế hợp pháp theo quy định pháp luật.' }
   ],
 
+  /* Phần IV Quy tắc bảo hiểm: 19 điểm loại trừ chung */
   generalExclusions: [
     {
       title: 'Lịch trình & Mục đích chuyến đi',
       items: [
         'Sự kiện xảy ra ngoài phạm vi lịch trình quy định trên Hợp đồng / Giấy chứng nhận bảo hiểm.',
         'Người được bảo hiểm đi nước ngoài trái với lời khuyên của Bác sĩ hoặc vì mục đích chữa bệnh hay chăm sóc y tế.',
-        'Là thành viên phi hành đoàn, thành viên lực lượng vũ trang đang thi hành nhiệm vụ hoặc phục vụ/tham gia chiến dịch tấn công của lực lượng hải quân, quân sự, không quân hoặc chiến dịch chống cướp bóc, khủng bố.'
+        'Người được bảo hiểm là thành viên của phi hành đoàn, thành viên của các lực lượng vũ trang đang thi hành nhiệm vụ hoặc tham gia phục vụ lực lượng hải quân, quân sự hoặc không quân hoặc các chiến dịch mang tính chất tấn công do bất cứ cơ quan dân sự hoặc quân sự nào lập kế hoạch hoặc tiến hành để chống lại các đối tượng cướp bóc, khủng bố hoặc các đối tượng khác.'
       ]
     },
     {
       title: 'Hành vi cá nhân & Vi phạm',
       items: [
-        'Tử vong, ốm đau, bệnh tật, thương tật do hành vi cố ý của Người được bảo hiểm hoặc người thụ hưởng hợp pháp (nếu một số người thụ hưởng cố ý, Bảo hiểm PVI vẫn chi trả cho các người thụ hưởng hợp pháp khác).',
-        'Tai nạn hoặc bệnh tật có nguyên nhân từ sử dụng rượu, bia, ma túy, chất kích thích, chất gây nghiện tương tự (trừ thuốc hoặc chất gây mê theo chỉ dẫn Bác sĩ).',
-        'Vi phạm pháp luật, vi phạm luật giao thông, vi phạm quy định của Quốc gia nơi tham quan, du lịch.',
-        'Khám và điều trị tại cơ sở khám chữa bệnh không có giấy phép hoạt động hợp pháp và bất kỳ hậu quả nào liên quan.',
-        'Điều trị và/hoặc sử dụng thuốc không theo chỉ định của Cơ sở y tế / Bác sĩ hoặc theo yêu cầu của Người được bảo hiểm.',
-        'Tham gia đánh nhau, trừ khi được xác định là hành động cứu người, bảo vệ tài sản hoặc tự vệ.'
+        'Tử vong hoặc bất kỳ ốm đau, bệnh tật, thương tật thân thể nào do hành vi cố ý của Người được bảo hiểm hoặc người thụ hưởng hợp pháp (trường hợp một hoặc một số người thụ hưởng cố ý gây ra cái chết hay thương tật vĩnh viễn cho Người được bảo hiểm, Bảo hiểm PVI vẫn trả tiền bảo hiểm cho những người thụ hưởng hợp pháp khác theo thỏa thuận trong Hợp đồng / Giấy chứng nhận bảo hiểm).',
+        'Tai nạn hoặc bệnh tật có nguyên nhân từ việc Người được bảo hiểm sử dụng rượu, bia, ma túy hoặc các chất kích thích, chất gây nghiện tương tự khác (trừ khi sử dụng thuốc hoặc chất gây mê theo chỉ dẫn của Bác sĩ).',
+        'Người được bảo hiểm vi phạm pháp luật, thực hiện hành vi vi phạm luật giao thông, vi phạm quy định của Quốc gia nơi Người được bảo hiểm tham quan, du lịch.',
+        'Khám và điều trị tại các cơ sở khám chữa bệnh không có giấy phép hoạt động hợp pháp và bất kỳ hậu quả nào liên quan.',
+        'Điều trị và/hoặc sử dụng thuốc không theo chỉ định của Cơ sở y tế / Bác sĩ hoặc theo yêu cầu của Người được bảo hiểm và bất kỳ hậu quả nào liên quan.',
+        'Người được bảo hiểm tham gia đánh nhau, trừ khi được xác định đó là hành động cứu người, bảo vệ tài sản hoặc tự vệ.'
       ]
     },
     {
-      title: 'Thiên tai, Chiến tranh & Mở rộng',
+      title: 'Thiên tai, Chiến tranh & Điều khoản mở rộng',
       items: [
-        'Ốm đau, bệnh tật, thương tật do động đất, núi lửa, sóng thần, nhiễm phóng xạ, hạt nhân, hóa chất độc tố hay ảnh hưởng vụ nổ do vũ khí.',
-        'Chiến tranh, nội chiến, đình công, gây rối và bạo động, tấn công và khủng bố theo công bố cơ quan có thẩm quyền (trừ khi có thỏa thuận khác bằng văn bản / Điều khoản mở rộng).',
-        'Dịch bệnh và hậu quả liên quan — không áp dụng loại trừ này nếu tham gia Điều khoản mở rộng “Bảo hiểm dịch bệnh”.',
-        'Tham gia thể thao chuyên nghiệp, thể thao mạo hiểm — không áp dụng loại trừ này nếu tham gia Điều khoản mở rộng “Bảo hiểm các hoạt động rủi ro cao”.',
-        'Ngộ độc thức ăn, đồ uống hoặc hít phải hơi độc, khí độc, chất độc — không áp dụng loại trừ này nếu tham gia Điều khoản mở rộng “Bảo hiểm ngộ độc”.'
+        'Bất kỳ ốm đau, bệnh tật, thương tật nào do động đất, núi lửa, sóng thần, nhiễm phóng xạ, hạt nhân hoặc các hóa chất chứa độc tố hay ảnh hưởng của các vụ nổ do vũ khí.',
+        'Bất kỳ ốm đau, bệnh tật, thương tật nào do chiến tranh, nội chiến, đình công, gây rối và bạo động, tấn công và khủng bố theo công bố của cơ quan / tổ chức có thẩm quyền (trừ khi có thỏa thuận khác với Bảo hiểm PVI bằng văn bản).',
+        'Dịch bệnh và bất kỳ tình trạng, hậu quả liên quan. Điểm loại trừ này sẽ không áp dụng nếu Người được bảo hiểm tham gia Điều khoản mở rộng “Bảo hiểm dịch bệnh”.',
+        'Người được bảo hiểm tham gia các hoạt động thể thao chuyên nghiệp, các hoạt động thể thao mạo hiểm. Điểm loại trừ này sẽ không áp dụng nếu Người được bảo hiểm tham gia Điều khoản mở rộng “Bảo hiểm các hoạt động rủi ro cao”.',
+        'Ngộ độc thức ăn, đồ uống hoặc hít phải hơi độc, khí độc, chất độc. Điểm loại trừ này sẽ không áp dụng nếu Người được bảo hiểm tham gia Điều khoản mở rộng “Bảo hiểm ngộ độc”.'
       ]
     },
     {
       title: 'Bệnh có trước & Nhóm bệnh loại trừ',
       items: [
-        'Bệnh lây truyền qua đường tình dục, HIV/AIDS và bất kỳ hậu quả nào liên quan.',
-        'Bất kỳ tình trạng y tế có trước nào (trừ Hợp đồng bảo hiểm năm chỉ áp dụng loại trừ trong 12 tháng đầu tham gia), bệnh / khuyết tật hoặc dị tật bẩm sinh.',
-        'Các bệnh sau dù xảy ra trước hay trong thời hạn bảo hiểm: bệnh huyết áp, bệnh tim mạch, ung thư, u các loại, bệnh liên quan hệ thống tạo máu, điều trị lọc máu, chạy thận nhân tạo, bệnh đái tháo đường, bệnh Parkinson.',
+        'Các bệnh lây truyền qua đường tình dục, bất kỳ hội chứng phức hợp liên quan đến hội chứng suy giảm miễn dịch mắc phải (AIDS), tình trạng và bệnh liên quan đến vi-rút HIV và bất kỳ hậu quả nào của các bệnh, hội chứng và tình trạng trên.',
+        'Bất kỳ tình trạng y tế có trước nào, bệnh / khuyết tật hoặc dị tật bẩm sinh.',
+        'Các bệnh được liệt kê sau đây cho dù xảy ra trước hay trong thời hạn bảo hiểm: bệnh huyết áp, bệnh tim mạch, ung thư, u các loại, bệnh liên quan đến hệ thống tạo máu, điều trị lọc máu, chạy thận nhân tạo, bệnh đái tháo đường, bệnh Parkinson.',
         'Các bệnh tâm thần hoặc rối loạn tâm thần và hành vi, suy nhược cơ thể và suy nhược thần kinh không có nguyên nhân bệnh lý, hội chứng căng thẳng (stress), bệnh Alzheimer.',
-        'Bất kỳ điều trị răng, điều trị thai sản hoặc sinh đẻ nào, trừ điều trị cấp cứu do tai nạn trong vòng 24 giờ kể từ khi xảy ra tai nạn.'
+        'Bất kỳ điều trị răng, điều trị thai sản hoặc sinh đẻ nào trừ trường hợp điều trị cấp cứu do tai nạn trong vòng 24 giờ kể từ khi xảy ra tai nạn.'
       ]
     }
   ],
 
+  /* Phần III & Phụ lục 1 Quy tắc bảo hiểm: Loại trừ bổ sung và loại trừ riêng từng quyền lợi */
   supplementalExclusions: [
     {
-      title: 'Loại trừ chung cho quyền lợi bổ sung',
+      title: 'Loại trừ chung cho Phạm vi bảo hiểm bổ sung (Phụ lục 1, Mục III)',
       items: [
         'Bất cứ giao dịch thanh toán nào có thể vi phạm các luật, lệnh cấm hoặc quy định của Chính phủ.',
-        'Cản trở, bắt giữ, tịch thu, tiêu hủy, trưng dụng, câu lưu hoặc giam giữ bởi cơ quan hải quan hoặc cơ quan công quyền khác.',
-        'Tổn thất, thương tật hoặc nghĩa vụ pháp lý nếu Người được bảo hiểm là: người tham gia khủng bố; thành viên tổ chức khủng bố; người cung cấp, vận chuyển vũ khí hạt nhân, hóa học, sinh học hoặc vũ khí bất hợp pháp; người buôn bán, vận chuyển ma túy.',
+        'Cản trở, bắt giữ, tịch thu, tiêu hủy, trưng dụng, câu lưu hoặc giam giữ bởi cơ quan hải quan hoặc bất kỳ cơ quan công quyền nào khác.',
+        'Bất cứ tổn thất, thương tật hoặc bất cứ nghĩa vụ pháp lý nào gặp phải hoặc xảy ra trực tiếp hoặc gián tiếp bởi Người được bảo hiểm nếu Người được bảo hiểm là: (a) người tham gia khủng bố; (b) thành viên của một tổ chức khủng bố; (c) người cung cấp, vận chuyển vũ khí hạt nhân, hóa học hoặc sinh học hoặc bất kỳ vũ khí bất hợp pháp nào; (d) người buôn bán, vận chuyển ma túy.',
         'Tổn thất gián tiếp hoặc tổn thất / hao hụt tự nhiên.'
       ]
     },
     {
-      title: 'Rút ngắn / Hủy & Trì hoãn chuyến đi',
+      title: 'Loại trừ riêng: Chi phí y tế & Dịch vụ cứu trợ (Phần III, Mục III.3 & III.5–9)',
       items: [
-        'Hủy / Rút ngắn: loại trừ tình trạng y tế có trước, mang thai/sinh đẻ, tự tử/cố ý gây thương tích, nghiện rượu/lạm dụng thuốc, rối loạn tâm thần/mất ngủ, thẩm mỹ, bẩm sinh, nha khoa, khám định kỳ, HIV/AIDS, phóng xạ, ô nhiễm, thiên tai và tổn thất đã được bên thứ ba bồi thường.',
-        'Chuyến đi bị trì hoãn: loại trừ không check-in/không lên phương tiện, đình công đã xảy ra trước khi đặt vé/cấp đơn, ra sân bay/ga/bến muộn (trừ do đình công), không có xác nhận văn bản của Hãng vận chuyển.',
-        'Không chi trả trùng giữa Chuyến đi bị trì hoãn và Lỡ nối chuyến cho cùng một sự việc.',
-        'Nhận hành lý chậm: không áp dụng chiều về nơi xuất phát; không chi trả trùng với Hành lý và vật dụng cá nhân mang theo.'
+        'Chi phí sử dụng dịch vụ chăm sóc theo yêu cầu (bao gồm cả các loại phòng VIP, phòng theo yêu cầu), dịch vụ khám chữa bệnh tại nhà.',
+        'Chi phí cấy ghép nội tạng; chi phí cung cấp, duy trì hay chỉnh sửa các bộ phận giả, dụng cụ / thiết bị hỗ trợ điều trị.',
+        'Các chi phí điều trị răng, điều trị thai sản hoặc sinh đẻ mà không phải điều trị cấp cứu do tai nạn trong vòng 24 giờ kể từ khi tai nạn xảy ra.',
+        'Điều trị mang tính chất thẩm mỹ, giải phẫu thẩm mỹ hoặc phẫu thuật tạo hình, chỉnh hình và bất kỳ hậu quả nào liên quan.',
+        'Điều trị và/hoặc chăm sóc cai nghiện ma túy, cai nghiện rượu hoặc bất kỳ chất gây nghiện nào.',
+        'Kiểm tra sức khỏe hoặc giám định y khoa mà không liên quan đến việc điều trị ốm đau, bệnh tật; điều trị các tật khúc xạ của mắt (cận thị, viễn thị, loạn thị...), điều trị và phẫu thuật sửa chữa khiếm khuyết thị giác, thính giác, suy thoái thị lực và thính lực tự nhiên.',
+        'Kế hoạch hóa gia đình, điều trị vô sinh, điều trị bất lực, rối loạn / suy giảm chức năng sinh dục, chi phí thụ tinh nhân tạo, liệu pháp thay đổi hoóc môn, thay đổi giới tính hay bất cứ hậu quả hoặc biến chứng nào liên quan.',
+        'Chi phí y tế được Công ty bảo hiểm khác chi trả hoặc do bên thứ ba chịu trách nhiệm.',
+        'Đối với Vận chuyển y tế cấp cứu, Hồi hương, Mai táng & Hồi hương thi hài, Thăm bệnh nhân ở nước ngoài và Đưa trẻ em hồi hương: không chi trả chi phí đã bao gồm trong chi phí Chuyến đi hoặc do bên khác cung cấp mà Người được bảo hiểm không phải trả; không chi trả dịch vụ không do Công ty cứu trợ thu xếp (trừ khi được Bảo hiểm PVI chấp thuận bằng văn bản); không chi trả hồi hương về nơi ở thường xuyên ngoài lãnh thổ Việt Nam.'
       ]
     },
     {
-      title: 'Hành lý & Vật dụng cá nhân',
+      title: 'Loại trừ bổ sung: Rút ngắn hay hủy chuyến đi (Phụ lục 1, Mục II.1)',
       items: [
-        'Không bảo hiểm: thức ăn, đồ uống, mỹ phẩm, nước hoa, quần áo, đồ lưu niệm, động vật, phương tiện vận tải, hàng lậu/cấm, giấy tờ tùy thân, thẻ thanh toán, vé vận tải, tiền mặt, chứng khoán, thiết bị chuyên dùng, kính mắt/trợ thính/răng giả, chìa khóa, nhạc cụ/đồ cổ/đồ sưu tầm/đồ dễ hỏng, dụng cụ thể thao (trừ hành lý ký gửi).',
-        'Không bảo hiểm nứt vỡ đồ dễ vỡ/máy ảnh/quay phim, tịch thu/tiêu hủy theo lệnh hải quan/kiểm dịch, phạm tội hình sự, hao mòn tự nhiên, côn trùng/sâu bọ, khuyết tật vốn có.',
-        'Đồng hồ, trang sức kim loại/đá quý, đồ lông thú, máy ảnh, quay phim, laptop, điện thoại chỉ được bảo hiểm trộm cắp khi mang theo người (“hành lý mang theo”).'
+        'Quyền lợi Rút ngắn chuyến đi không áp dụng cho Chuyến đi một chiều.',
+        'Bất cứ tình trạng y tế có trước nào; việc mang thai, sinh đẻ của Người được bảo hiểm; tự tử hoặc cố ý tự gây thương tích.',
+        'Bất cứ hậu quả nào phát sinh từ tình trạng nghiện rượu hoặc lạm dụng thuốc; rối loạn tâm thần, rối loạn thần kinh hoặc mất ngủ.',
+        'Phẫu thuật thẩm mỹ hoặc phẫu thuật tạo hình hoặc phẫu thuật không cấp thiết khác; bất cứ khuyết tật bẩm sinh nào; bất cứ hình thức chăm sóc hoặc phẫu thuật nha khoa nào.',
+        'Kiểm tra sức khỏe định kỳ, kiểm tra y tế không liên quan trực tiếp đến chẩn đoán nằm viện, bệnh tật hoặc thương tật hoặc các biện pháp điều trị liên quan.',
+        'Hội chứng suy giảm miễn dịch mắc phải (AIDS) hoặc bất cứ biến chứng nào liên quan đến tình trạng nhiễm vi-rút HIV.',
+        'Bất cứ tác động của một nguồn phóng xạ nào; ô nhiễm; thiên tai.',
+        'Bất cứ tổn thất nào đã được bồi thường bởi Hãng vận chuyển hoặc bên thứ ba.'
       ]
     },
     {
-      title: 'Trách nhiệm cá nhân & Y tế / Cứu trợ',
+      title: 'Loại trừ bổ sung: Trì hoãn, Lỡ nối chuyến & Hành lý chậm (Phụ lục 1, Mục II.2–4)',
       items: [
-        'Trách nhiệm cá nhân: loại trừ thiệt hại cho thành viên gia đình hoặc tài sản do mình quản lý, trách nhiệm hợp đồng, hành vi cố ý/vi phạm pháp luật, sử dụng phương tiện vận chuyển/máy bay/tàu thủy/súng/thú vật, hoạt động kinh doanh/nghề nghiệp, tố tụng hình sự, truyền bệnh dịch, dùng chất kiểm soát không đơn, xâm hại, ô nhiễm, mất trí/rối loạn tâm thần.',
-        'Chi phí y tế: loại trừ phòng VIP/theo yêu cầu, cấy ghép nội tạng, bộ phận giả/dụng cụ hỗ trợ (stent, implant, nẹp...), thẩm mỹ, cai nghiện, tật khúc xạ, sinh sản/vô sinh.',
-        'Dịch vụ vận chuyển cấp cứu, hồi hương, thăm thân, đưa trẻ em hồi hương không chi trả nếu không do Công ty cứu trợ thu xếp (trừ khi Bảo hiểm PVI đồng ý bằng văn bản).'
+        'Chuyến đi bị trì hoãn: không chi trả tổn thất phát sinh từ việc Người được bảo hiểm không đăng ký lên máy bay hoặc không lên phương tiện vận chuyển theo lịch trình đã mua vé.',
+        'Chuyến đi bị trì hoãn: không chi trả nếu đình công hoặc bãi công đã xảy ra tại thời điểm đặt vé hoặc cấp Hợp đồng / Giấy chứng nhận bảo hiểm.',
+        'Chuyến đi bị trì hoãn: không chi trả nếu Người được bảo hiểm ra sân bay / bến tàu / ga tàu / bến xe muộn (trừ khi đến muộn do một vụ đình công hoặc bãi công) hoặc không có giấy xác nhận của Hãng vận chuyển ghi rõ nguyên nhân, thời gian chuyến đi bị trì hoãn.',
+        'Bảo hiểm PVI chỉ chịu trách nhiệm bồi thường theo quyền lợi Chuyến đi bị trì hoãn HOẶC Lỡ nối chuyến cho cùng một sự việc.',
+        'Nhận hành lý chậm: không áp dụng nếu việc chậm trễ do hậu quả của việc bắt giữ hay tịch thu bởi cơ quan hải quan hay cơ quan có thẩm quyền khác của Chính phủ; không áp dụng với chuyến đi trở về nơi xuất phát; không chi trả đồng thời với quyền lợi Hành lý và vật dụng cá nhân mang theo cho cùng một sự kiện bảo hiểm.'
+      ]
+    },
+    {
+      title: 'Loại trừ riêng: Hành lý & vật dụng cá nhân mang theo (Phụ lục 1, Mục II.5)',
+      items: [
+        'Không bảo hiểm các tài sản: (i) thức ăn, đồ uống, mỹ phẩm, nước hoa, quần áo, đồ lưu niệm; (ii) động vật; (iii) ô tô, thiết bị ô tô, xe moóc, xe tải lớn, tàu thuyền và phương tiện vận tải khác; (iv) hàng lậu hoặc hàng cấm; (v) giấy tờ cá nhân / giấy tờ tùy thân (hộ chiếu, CCCD/Căn cước); (vi) thẻ tín dụng và thẻ thanh toán; (vii) vé vận tải, tiền mặt, cổ phiếu và chứng khoán; (viii) thiết bị chuyên dùng; (ix) kính mắt, kính áp tròng, thiết bị trợ thính, chân giả, răng giả, cầu răng giả; (x) chìa khóa; (xi) nhạc cụ, dụng cụ nghệ thuật, đồ cổ, vật sưu tầm, đồ đạc trong nhà, hàng dễ hỏng và hàng tiêu dùng; (xii) dụng cụ thể thao (trượt tuyết, xe đạp, thuyền buồm, gậy gôn, vợt quần vợt...) trừ khi đang được gửi dưới dạng hành lý ký gửi.',
+        'Không bảo hiểm tổn thất hoặc thiệt hại phát sinh từ: (i) vật phẩm dễ vỡ / dễ gãy, thiết bị chụp ảnh, quay phim, ra-đi-ô và tài sản tương tự bị nứt vỡ, gãy; (ii) tịch thu hoặc sung công theo lệnh của Chính phủ / cơ quan nhà nước; (iii) hành vi phạm tội hình sự; (iv) giảm giá trị hoặc hao mòn tự nhiên; (v) côn trùng hoặc sâu bọ; (vi) hư hỏng hoặc khiếm khuyết vốn có; (vii) vận chuyển hàng lậu hoặc hàng cấm; (viii) tịch thu theo quy định kiểm dịch hoặc hải quan.',
+        'Không chi trả đối với tổn thất / hư hại đã được bồi thường bởi Hãng vận chuyển, bên thứ ba hoặc Hợp đồng bảo hiểm khác (ngoại trừ phần vượt hạn mức không được bồi thường theo các Hợp đồng đó).',
+        'Lưu ý: đồng hồ, nữ trang kim loại/đá quý, đồ lông thú, thiết bị chụp ảnh/quay phim, máy tính xách tay, điện thoại, thiết bị ghi âm và phụ kiện chỉ được bảo hiểm trộm cắp nếu thực tế mang theo dưới dạng “hành lý mang theo” cho Chuyến đi.'
+      ]
+    },
+    {
+      title: 'Loại trừ bổ sung: Trách nhiệm cá nhân (Phụ lục 1, Mục II.7)',
+      items: [
+        'Thương tật thân thể và/hoặc thiệt hại tài sản đối với bất kỳ thành viên gia đình nào của Người được bảo hiểm; hoặc tài sản do Người được bảo hiểm sở hữu, bảo quản, nắm giữ hoặc quản lý.',
+        'Thiệt hại liên quan đến bất kỳ trách nhiệm pháp lý theo hợp đồng; hoặc hành vi cố ý, ác ý hoặc vi phạm pháp luật của Người được bảo hiểm.',
+        'Quyền sở hữu, chiếm hữu hoặc sử dụng bất kỳ phương tiện vận chuyển, máy bay, tàu thủy, súng cầm tay hoặc thú vật, hoặc phát sinh sự bất cẩn và trách nhiệm liên đới đối với hành vi của người vị thành niên liên quan đến những điều trên.',
+        'Hoạt động kinh doanh, thương mại, nghề nghiệp trong quá khứ và hiện tại (bao gồm việc thực hiện hoặc không thể thực hiện các hoạt động đó); bất kỳ thủ tục tố tụng hình sự nào dù thực tế có bị kết án hay không.',
+        'Sự truyền bệnh dịch của Người được bảo hiểm; việc nắm giữ hoặc sử dụng chất có kiểm soát / thuốc không có đơn của Bác sĩ hành nghề hợp pháp; cưỡng bức / xâm hại tình dục hoặc lạm dụng thể xác / tinh thần.',
+        'Ô nhiễm (bao gồm nguy cơ hoặc bị cho là tạo ra chất gây ô nhiễm, độc hại tới môi trường); tổn thất hoặc thiệt hại tài sản trong khi Người được bảo hiểm bị rối loạn tâm thần và thần kinh (bao gồm tình trạng mất trí).'
       ]
     }
   ],
@@ -504,7 +551,7 @@ window.GOTRIP_DATA = {
   confirmations: [
     {
       num: '01',
-      html: 'Đã đọc, hiểu và tự nguyện đăng ký tham gia chương trình Bảo hiểm du lịch quốc tế <strong>PVI GoTrip</strong> do Tổng công ty Bảo hiểm PVI cung cấp theo Quyết định số 491/QĐ-PVIBH ngày 27/06/2025, phân phối qua Hồng Ngọc Hà Travel.'
+      html: 'Đã đọc, hiểu và tự nguyện đăng ký tham gia chương trình <strong>PVI GoTrip</strong> do Bảo hiểm PVI cung cấp, phân phối qua Hồng Ngọc Hà.'
     },
     {
       num: '02',
@@ -512,19 +559,15 @@ window.GOTRIP_DATA = {
     },
     {
       num: '03',
-      html: 'Đã nắm rõ sự khác biệt về phạm vi giữa <strong>Chuyến đi một chiều</strong> và <strong>Chuyến đi khứ hồi</strong>, quy định về thời điểm hiệu lực bảo hiểm, <strong>tình trạng y tế có trước</strong> và <strong>nhóm bệnh không thuộc phạm vi bảo hiểm</strong>.'
+      html: 'Đồng ý để Hồng Ngọc Hà thu thập, sử dụng, chia sẻ và chuyển giao thông tin, dữ liệu cá nhân đã cung cấp cho Bảo hiểm PVI nhằm xác lập Hợp đồng và/hoặc cấp Giấy chứng nhận bảo hiểm.'
     },
     {
       num: '04',
-      html: 'Đồng ý để Hồng Ngọc Hà Travel thu thập, sử dụng, chia sẻ và chuyển giao thông tin, dữ liệu cá nhân đã cung cấp cho Bảo hiểm PVI nhằm xác lập Hợp đồng và/hoặc cấp Giấy chứng nhận bảo hiểm.'
-    },
-    {
-      num: '05',
       dynamicPrivacy: true
     },
     {
-      num: '06',
-      html: 'Cam kết thông tin lịch trình và hồ sơ kê khai khi tham gia cũng như khi yêu cầu trả tiền bảo hiểm là đầy đủ, trung thực và chịu trách nhiệm trước pháp luật về thông tin đã cung cấp.'
+      num: '05',
+      html: 'Thông tin kê khai khi tham gia và khi yêu cầu bồi thường là trung thực; Quý khách chịu trách nhiệm trước pháp luật về thông tin đã cung cấp.'
     }
   ],
 
@@ -535,7 +578,7 @@ window.GOTRIP_DATA = {
       items: [
         {
           q: 'Ai đủ điều kiện tham gia Bảo hiểm du lịch quốc tế PVI GoTrip?',
-          a: 'Công dân Việt Nam hoặc người nước ngoài cư trú hợp pháp tại Việt Nam, có độ tuổi từ <strong>07 ngày tuổi trở lên</strong> (tính theo năm dương lịch), thực hiện chuyến đi theo lịch trình xuất phát từ Việt Nam ra nước ngoài (một chiều hoặc khứ hồi).'
+          a: 'Công dân Việt Nam hoặc người nước ngoài cư trú hợp pháp tại Việt Nam, có độ tuổi từ <strong>07 ngày tuổi trở lên</strong>, thực hiện chuyến đi theo lịch trình xuất phát từ Việt Nam ra nước ngoài (một chiều hoặc khứ hồi).<br>Lưu ý: đối với Người được bảo hiểm <strong>trên 75 tuổi</strong>, quyền lợi <strong>Bảo hiểm Tai nạn cá nhân</strong> và <strong>Bảo hiểm Chi phí y tế</strong> giới hạn <strong>50% Số tiền bảo hiểm</strong>, và không áp dụng quyền lợi Tử vong do nguyên nhân khác (trừ tai nạn).'
         },
         {
           q: 'Trẻ em dưới 12 tuổi đi du lịch nước ngoài có được tham gia không?',
@@ -543,7 +586,7 @@ window.GOTRIP_DATA = {
         },
         {
           q: 'PVI GoTrip bảo hiểm tối đa bao nhiêu ngày cho mỗi chuyến đi?',
-          a: 'Đối với hợp đồng đơn chuyến, thời hạn bảo hiểm tối đa là <strong>185 ngày / chuyến</strong>. Đối với <strong>Hợp đồng bảo hiểm năm (01 năm)</strong>, bảo hiểm áp dụng cho các chuyến đi từ Việt Nam ra nước ngoài trong năm với thời gian mỗi chuyến <strong>không quá 90 ngày / chuyến</strong>.'
+          a: 'Chương trình <strong>PVI GoTrip</strong> phân phối qua Hồng Ngọc Hà Travel áp dụng cho <strong>hợp đồng đơn chuyến</strong> với thời hạn bảo hiểm tối đa là <strong>185 ngày / chuyến</strong> tính từ ngày bắt đầu thời hạn bảo hiểm ghi trên Hợp đồng / Giấy chứng nhận bảo hiểm.'
         },
         {
           q: 'Nếu tôi bị từ chối Visa hoặc thay đổi kế hoạch trước ngày đi thì có được hoàn phí không?',
@@ -551,7 +594,7 @@ window.GOTRIP_DATA = {
         },
         {
           q: 'Chuyến bay về bị hoãn do thời tiết xấu quá ngày hết hạn bảo hiểm thì có cần mua thêm không?',
-          a: 'Đối với <strong>Chuyến đi khứ hồi</strong>, nếu chuyến đi bị hoãn do tình huống không lường trước được và ngoài tầm kiểm soát (thời tiết bất lợi, thiên tai, hỏng hóc máy móc phương tiện, hoặc người được bảo hiểm / người đi cùng bị ốm đau, tai nạn), Bảo hiểm PVI sẽ <strong>tự động gia hạn miễn phí tối đa 10 ngày</strong> để hoàn tất chuyến đi.'
+          a: 'Đối với <strong>Chuyến đi khứ hồi</strong>, nếu chuyến đi bị hoãn do tình huống không lường trước được và ngoài tầm kiểm soát (thời tiết bất lợi, thiên tai, hỏng hóc máy móc phương tiện, hoặc Người được bảo hiểm / người đi cùng bị ốm đau, tai nạn), Bảo hiểm PVI sẽ <strong>tự động gia hạn miễn phí tối đa 10 ngày</strong> để hoàn tất chuyến đi.'
         },
         {
           q: 'Mức phí bảo hiểm và hạn mức chi trả cụ thể được quy định ở đâu?',
@@ -569,7 +612,7 @@ window.GOTRIP_DATA = {
       items: [
         {
           q: 'Chuyến đi một chiều và chuyến đi khứ hồi khác nhau như thế nào về quyền lợi?',
-          a: '• <strong>Chuyến đi một chiều:</strong> được bảo hiểm Tai nạn cá nhân, Tử vong do nguyên nhân khác, điều khoản mở rộng Không tặc / hành hung / tấn công / khủng bố và các quyền lợi bổ sung phù hợp (không gồm Rút ngắn chuyến đi và không gồm Hành lý chậm chiều về).<br>• <strong>Chuyến đi khứ hồi:</strong> áp dụng đầy đủ các quyền lợi chính (gồm Chi phí y tế, Trợ cấp nằm viện, Vận chuyển y tế cấp cứu, Hồi hương, Thăm bệnh nhân ở nước ngoài, Đưa trẻ em hồi hương), các điều khoản mở rộng và quyền lợi bổ sung.'
+          a: '• <strong>Chuyến đi một chiều:</strong> được bảo hiểm Tai nạn cá nhân, Tử vong do nguyên nhân khác (trừ tai nạn), điều khoản mở rộng Không tặc / hành hung / tấn công / khủng bố và các quyền lợi bổ sung áp dụng (không bao gồm Rút ngắn chuyến đi và Nhận hành lý chậm chiều về).<br>• <strong>Chuyến đi khứ hồi:</strong> áp dụng đầy đủ các quyền lợi chính (gồm Chi phí y tế, Trợ cấp nằm viện tối đa 15 ngày, Vận chuyển y tế cấp cứu, Hồi hương, Mai táng & Hồi hương thi hài, Thăm bệnh nhân ở nước ngoài, Đưa trẻ em hồi hương), các điều khoản mở rộng và quyền lợi bổ sung.'
         },
         {
           q: 'Khi nào bảo hiểm bắt đầu và kết thúc hiệu lực?',
@@ -577,7 +620,7 @@ window.GOTRIP_DATA = {
         },
         {
           q: 'Nếu điều trị y tế kéo dài sau khi kết thúc chuyến đi thì có được chi trả tiếp không?',
-          a: 'Có (đối với Chuyến đi khứ hồi):<br>• <strong>Điều trị kéo dài ở nước ngoài:</strong> chi trả các chi phí y tế phát sinh trong vòng <strong>30 ngày</strong> kể từ ngày kết thúc thời hạn bảo hiểm.<br>• <strong>Điều trị nội trú tại Việt Nam:</strong> chi trả tối đa trong vòng <strong>30 ngày</strong> kể từ ngày kết thúc Chuyến đi, với điều kiện nhập viện trong vòng <strong>24 giờ</strong> sau khi nhập cảnh trở về Việt Nam theo chỉ định của Bác sĩ.'
+          a: 'Có (đối với Chuyến đi khứ hồi):<br>• <strong>Điều trị kéo dài ở nước ngoài:</strong> chi trả các chi phí y tế phát sinh trong vòng <strong>30 ngày</strong> kể từ ngày kết thúc thời hạn bảo hiểm.<br>• <strong>Điều trị tiếp theo tại Việt Nam:</strong> mở rộng chi phí điều trị nội trú tại Việt Nam trong vòng <strong>30 ngày</strong> kể từ ngày kết thúc Chuyến đi, với điều kiện là hậu quả trực tiếp của ốm đau, bệnh tật hoặc thương tật do tai nạn xảy ra trong Chuyến đi và Người được bảo hiểm phải <strong>nhập viện trong vòng 24 giờ sau khi nhập cảnh trở về Việt Nam</strong> theo chỉ định của Bác sĩ.'
         },
         {
           q: 'Điều trị răng và thai sản ở nước ngoài có được bảo hiểm không?',
@@ -585,7 +628,7 @@ window.GOTRIP_DATA = {
         },
         {
           q: 'Điều kiện để được Bảo lãnh viện phí ở nước ngoài là gì?',
-          a: 'Áp dụng cho Chuyến đi khứ hồi khi tham gia Điều khoản mở rộng Bảo lãnh viện phí: Người được bảo hiểm bị ốm đau, bệnh tật hoặc tai nạn thuộc phạm vi bảo hiểm và phải <strong>điều trị nội trú</strong> với chi phí điều trị dự kiến <strong>trên 2.000 USD hoặc 50.000.000 VNĐ</strong>. Công ty cứu trợ khi có ủy quyền của Bảo hiểm PVI sẽ thay mặt Bảo hiểm PVI bảo lãnh thanh toán.'
+          a: 'Áp dụng cho Chuyến đi khứ hồi khi tham gia Điều khoản mở rộng Bảo lãnh viện phí: Người được bảo hiểm bị ốm đau, bệnh tật hoặc tai nạn thuộc phạm vi bảo hiểm và phải <strong>điều trị nội trú ở nước ngoài</strong> với chi phí điều trị dự kiến <strong>trên 2.500 USD</strong>. Quý khách vui lòng liên hệ ngay Tổng đài cứu trợ toàn cầu <strong>SOS 24/7: (+84) 28 3999 8110</strong> để Công ty cứu trợ (có ủy quyền của Bảo hiểm PVI) thay mặt Bảo hiểm PVI bảo lãnh thanh toán.'
         },
         {
           q: 'Khi nào tôi nên cân nhắc tham gia các Điều khoản mở rộng?',
@@ -593,7 +636,7 @@ window.GOTRIP_DATA = {
         },
         {
           q: 'Quyền lợi Thăm bệnh nhân ở nước ngoài và Đưa trẻ em hồi hương áp dụng khi nào?',
-          a: '• <strong>Thăm bệnh nhân ở nước ngoài:</strong> khi nằm viện nội trú <strong>trên 07 ngày liên tục</strong>, sức khỏe không cho phép vận chuyển cấp cứu/hồi hương, và không có thành viên gia đình hoặc người trên 18 tuổi đi cùng — cấp 01 vé khứ hồi hạng phổ thông cho 01 người thân.<br>• <strong>Đưa trẻ em hồi hương:</strong> khi trẻ em <strong>dưới 14 tuổi</strong> đi cùng không còn người chăm sóc ở nước ngoài do Người được bảo hiểm nằm viện hoặc tử vong.<br>Cả hai quyền lợi đều chỉ áp dụng chuyến khứ hồi và phải do Công ty cứu trợ thu xếp.'
+          a: '• <strong>Thăm bệnh nhân ở nước ngoài:</strong> thanh toán 01 vé vận chuyển khứ hồi hạng phổ thông cho 01 người thân sang thăm khi Người được bảo hiểm phải nằm viện điều trị nội trú <strong>trên 07 ngày liên tục</strong> do thương tật hoặc ốm đau, bệnh tật thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi, không thể vận chuyển cấp cứu/hồi hương và không có người trên 18 tuổi đi cùng.<br>• <strong>Đưa trẻ em hồi hương:</strong> khi trẻ em <strong>dưới 14 tuổi</strong> đi cùng không còn người chăm sóc ở nước ngoài do Người được bảo hiểm nằm viện hoặc tử vong.<br>Cả hai quyền lợi đều chỉ áp dụng chuyến khứ hồi và phải do Công ty cứu trợ thu xếp.'
         }
       ]
     },
@@ -603,23 +646,23 @@ window.GOTRIP_DATA = {
       items: [
         {
           q: 'Các bệnh mãn tính hoặc tình trạng y tế có trước có được chi trả không?',
-          a: '• <strong>Tình trạng y tế có trước</strong> (đã chẩn đoán/điều trị trước ngày hiệu lực hoặc có triệu chứng tồn tại trong vòng 12 tháng trước đó) bị loại trừ. Riêng <strong>Hợp đồng bảo hiểm năm</strong> chỉ áp dụng loại trừ tình trạng y tế có trước trong <strong>12 tháng đầu tham gia</strong>.<br>• <strong>Một số bệnh đặc thù</strong> (huyết áp, tim mạch, ung thư, u các loại, bệnh hệ thống tạo máu, lọc máu/chạy thận, đái tháo đường, Parkinson) bị loại trừ dù xảy ra trước hay trong thời hạn bảo hiểm.'
+          a: '• <strong>Tình trạng y tế có trước</strong> (đã được Bác sĩ chẩn đoán/điều trị trước ngày hiệu lực bảo hiểm hoặc có dấu hiệu, triệu chứng về mặt y khoa đã tồn tại trong vòng 12 tháng trước ngày bắt đầu thời hạn bảo hiểm) thuộc điểm loại trừ bảo hiểm.<br>• <strong>Một số bệnh đặc thù</strong> (huyết áp, tim mạch, ung thư, u các loại, bệnh liên quan đến hệ thống tạo máu, điều trị lọc máu/chạy thận nhân tạo, đái tháo đường, Parkinson) bị loại trừ dù xảy ra trước hay trong thời hạn bảo hiểm.'
         },
         {
           q: 'Tôi vừa bị trễ chuyến bay đầu vừa bị lỡ nối chuyến thì có được nhận cả 2 quyền lợi không?',
-          a: 'Không. Bảo hiểm PVI chỉ chịu trách nhiệm bồi thường theo quyền lợi <strong>Chuyến đi bị trì hoãn</strong> HOẶC quyền lợi <strong>Lỡ nối chuyến</strong> cho cùng một sự việc.'
+          a: 'Không. Cả hai quyền lợi đều chi trả cho <strong>mỗi 08 giờ liên tục</strong> bị trễ theo điều kiện Quy tắc bảo hiểm, tuy nhiên Bảo hiểm PVI chỉ chịu trách nhiệm bồi thường theo quyền lợi <strong>Chuyến đi bị trì hoãn</strong> HOẶC quyền lợi <strong>Lỡ nối chuyến</strong> cho cùng một sự việc.'
         },
         {
           q: 'Hành lý ký gửi bị trả chậm khi bay chiều về Việt Nam có được bồi thường không?',
-          a: 'Không. Quyền lợi <strong>Nhận hành lý chậm</strong> không áp dụng đối với chuyến đi trở về nơi xuất phát (Việt Nam), và cũng không được yêu cầu đồng thời với quyền lợi Hành lý & vật dụng cá nhân mang theo cho cùng một sự kiện.'
+          a: 'Không. Quyền lợi <strong>Nhận hành lý chậm</strong> (chi trả cho mỗi <strong>08 giờ liên tục</strong> chậm hành lý ký gửi tính từ thời điểm tới Nơi đến) không áp dụng đối với chuyến đi trở về nơi xuất phát (Việt Nam), và không chi trả đồng thời với quyền lợi Hành lý và vật dụng cá nhân mang theo cho cùng một sự kiện bảo hiểm.'
         },
         {
           q: 'Vali, quần áo hoặc laptop bị mất khi đi máy bay được tính bồi thường thế nào?',
-          a: '• <strong>Quần áo, mỹ phẩm, nước hoa, đồ lưu niệm, tiền mặt, thẻ thanh toán</strong> nằm trong danh mục loại trừ của quyền lợi Hành lý.<br>• <strong>Laptop, điện thoại, máy ảnh, đồng hồ, trang sức quý</strong> chỉ được bảo hiểm trộm cắp nếu thực tế mang theo dưới dạng <strong>“hành lý mang theo”</strong>.<br>• Với vật dụng thuộc phạm vi bảo hiểm, Bảo hiểm PVI chi trả theo giá trị nhỏ nhất giữa: giá mua trừ khấu hao (<strong>không khấu hao đồ mới dùng dưới 12 tháng</strong>), chi phí thay thế tương đương, hoặc chi phí sửa chữa. Lưu ý trình báo Hãng vận chuyển trong <strong>24 giờ</strong>.'
+          a: '• <strong>Quần áo, mỹ phẩm, nước hoa, đồ lưu niệm, tiền mặt, thẻ thanh toán</strong> nằm trong danh mục loại trừ của quyền lợi Hành lý.<br>• <strong>Laptop, điện thoại, máy ảnh, đồng hồ, trang sức quý</strong> chỉ được bảo hiểm trộm cắp nếu thực tế mang theo dưới dạng <strong>“hành lý mang theo”</strong>.<br>• Với vật dụng thuộc phạm vi bảo hiểm, Bảo hiểm PVI chi trả theo giá trị nhỏ nhất giữa: giá mua trừ khấu hao (<strong>không khấu hao đồ mới dùng dưới 12 tháng</strong>), chi phí thay thế tương đương, hoặc chi phí sửa chữa — <strong>giới hạn 3.000.000 đồng/món đồ</strong>. Lưu ý trình báo trong vòng <strong>24 giờ</strong> kể từ khi phát hiện.'
         },
         {
           q: 'Nếu bị mất cắp hộ chiếu ở nước ngoài tôi cần làm gì để được bảo hiểm?',
-          a: 'Quý khách cần <strong>trình báo ngay với Công an hoặc cơ quan có thẩm quyền địa phương trong vòng 24 giờ</strong> kể từ khi xảy ra tổn thất để nhận biên bản chính thức, đồng thời giữ toàn bộ hóa đơn chi phí cấp lại giấy tờ và chi phí di chuyển/trú ngụ hợp lý phát sinh (chỉ áp dụng cho duy nhất Người được bảo hiểm vì mục đích xin cấp lại giấy tờ).'
+          a: 'Quý khách cần <strong>trình báo ngay với Công an hoặc cơ quan có thẩm quyền địa phương trong vòng 24 giờ</strong> kể từ khi xảy ra tổn thất để nhận biên bản xác nhận chính thức, đồng thời giữ toàn bộ hóa đơn chi phí cấp lại giấy tờ và chi phí di chuyển, trú ngụ hợp lý, cần thiết phát sinh (chỉ áp dụng cho duy nhất Người được bảo hiểm vì mục đích xin cấp lại giấy tờ).'
         },
         {
           q: 'Tôi tự ý di chuyển sang một quốc gia khác không có trong lịch trình đã khai báo thì có được bảo vệ không?',
@@ -636,12 +679,16 @@ window.GOTRIP_DATA = {
           a: '• <strong>Thông báo sự kiện bảo hiểm:</strong> trong vòng <strong>30 ngày</strong> kể từ ngày xảy ra sự kiện.<br>• <strong>Nộp hồ sơ yêu cầu trả tiền bảo hiểm:</strong> trong vòng <strong>01 năm</strong> kể từ ngày xảy ra sự kiện (thời gian xảy ra sự kiện bất khả kháng hoặc trở ngại khách quan theo pháp luật không tính vào thời hạn này).'
         },
         {
-          q: 'Bảo hiểm PVI giải quyết và chi trả tiền bảo hiểm trong bao lâu?',
-          a: 'Bảo hiểm PVI có trách nhiệm xem xét, giải quyết và trả tiền bảo hiểm trong vòng <strong>15 ngày</strong> kể từ ngày nhận được đầy đủ hồ sơ yêu cầu bồi thường hợp lệ.'
+          q: 'Tôi tải mẫu Giấy yêu cầu trả tiền bảo hiểm và Bản tường trình tai nạn ở đâu?',
+          a: 'Quý khách có thể tải biểu mẫu <strong>Giấy yêu cầu trả tiền bảo hiểm (YCBT)</strong> và <strong>Bản tường trình tai nạn (TTTN)</strong> trực tiếp tại trang <a href="https://www.pvicare.vn/trang-chu" target="_blank" rel="noopener">PVI Care (pvicare.vn)</a>, hoặc liên hệ tổng đài <strong>091 548 2898</strong> / <strong>028 3824 6421</strong> hoặc email <a href="mailto:claim.vn@iglooinsure.com">claim.vn@iglooinsure.com</a> để được hỗ trợ cung cấp biểu mẫu và hướng dẫn nộp hồ sơ.'
         },
         {
-          q: 'Hóa đơn bệnh viện ở Nhật Bản / Hàn Quốc / châu Âu không phải tiếng Anh thì xử lý sao?',
-          a: 'Trường hợp khám và điều trị ở nước ngoài mà ngôn ngữ trên chứng từ y tế, chứng từ thanh toán <strong>không phải tiếng Anh</strong>, Người được bảo hiểm có trách nhiệm <strong>dịch thuật có công chứng sang tiếng Việt</strong> gửi kèm hồ sơ yêu cầu trả tiền bảo hiểm về Bảo hiểm PVI (chi phí dịch thuật công chứng thuộc trách nhiệm của Người được bảo hiểm).'
+          q: 'Bảo hiểm PVI giải quyết và chi trả tiền bảo hiểm trong bao lâu?',
+          a: 'Bảo hiểm PVI có trách nhiệm xem xét, giải quyết và chi trả tiền bảo hiểm trong vòng <strong>15 ngày</strong> khi nhận được đầy đủ hồ sơ hợp lệ.'
+        },
+        {
+          q: 'Chứng từ khám chữa bệnh ở nước ngoài không phải tiếng Anh thì xử lý như thế nào?',
+          a: 'Khi phát sinh sự kiện bảo hiểm ở nước ngoài, Quý khách vui lòng gửi trước các chứng từ hiện có để Bảo hiểm PVI kiểm tra sơ bộ xem hồ sơ có thuộc phạm vi bảo hiểm hay không. Sau khi xác nhận, Bảo hiểm PVI sẽ hướng dẫn Quý khách hoàn thiện hồ sơ và bổ sung bản dịch thuật có công chứng sang tiếng Việt theo Quy tắc bảo hiểm (nếu cần thiết).'
         },
         {
           q: 'Việc chứng nhận thương tật vĩnh viễn do tai nạn được thực hiện sau bao lâu?',
