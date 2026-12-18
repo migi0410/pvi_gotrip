@@ -2823,7 +2823,7 @@ body.is-panel-view .plane-flight {
   flex-shrink: 0;
 }
 
-/* Compact SOB Table (01 / 07) */
+/* Unified SOB + Sum Insured Table (01 / 07) */
 .sob-table-wrap {
   background: var(--card-bg-strong);
   border: 1px solid var(--border-card);
@@ -2836,7 +2836,7 @@ body.is-panel-view .plane-flight {
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
-  min-width: 660px;
+  min-width: 720px;
 }
 
 .sob-table th,
@@ -2844,49 +2844,102 @@ body.is-panel-view .plane-flight {
   padding: 13px 16px;
   border-bottom: 1px solid var(--divider);
   text-align: left;
-  vertical-align: top;
-  line-height: 1.55;
+  vertical-align: middle;
+  line-height: 1.5;
 }
 
 .sob-table thead th {
-  background: rgba(29, 53, 131, 0.06);
-  color: var(--ink-primary);
-  font-size: 12px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sob-table thead th:last-child {
+  border-right: none;
+}
+
+.sob-table thead th.col-benefit {
+  text-align: left;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.sob-table thead tr.sob-tier-row th {
+  background: #233f96;
+  font-size: 13.5px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 11px 16px;
+  letter-spacing: 0.01em;
+  padding: 10px 14px;
+  width: 158px;
+}
+
+.sob-table tr.sob-group-row td {
+  background: linear-gradient(90deg, #0b84d6 0%, #1c98ea 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 10px 18px;
+  border-bottom: none;
+}
+
+.sob-table tbody tr.sob-item-row:hover td {
+  background: rgba(233, 237, 248, 0.42);
 }
 
 .sob-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.sob-table .col-num {
-  width: 62px;
+.sob-table td.col-benefit {
+  padding-left: 18px;
+  vertical-align: top;
 }
 
-.sob-table .col-name {
-  width: 245px;
+.sob-benefit-title {
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ink-primary);
+  line-height: 1.4;
 }
 
-.sob-table .col-desc {
+.sob-benefit-note {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.sob-table tr.sob-sub-row td {
+  background: rgba(234, 245, 253, 0.45);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.sob-table tr.sob-sub-row td.col-benefit {
+  padding-left: 34px;
+  font-size: 13px;
   color: var(--ink-body);
 }
 
-.sob-table .col-scope {
-  width: 195px;
-  text-align: right;
+.sob-table td.col-amount {
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  color: var(--ink-primary);
+  border-left: 1px solid rgba(12, 74, 110, 0.08);
 }
 
-.scope-subnote {
-  margin-top: 5px;
-  font-size: 11.5px;
-  line-height: 1.35;
-  color: var(--ink-muted);
-  white-space: normal;
+.sob-table td.col-amount.is-diamond {
+  color: var(--navy);
+  font-weight: 700;
+  background: rgba(29, 53, 131, 0.03);
 }
 
 /* Offline Claims Layout (03 / 07) */
@@ -3530,168 +3583,110 @@ window.GOTRIP_DATA = {
     }
   ],
 
-  mainBenefits: [
-    {
-      num: '01',
-      title: 'Bảo hiểm Tai nạn cá nhân',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả Số tiền bảo hiểm khi Người được bảo hiểm tử vong hoặc thương tật vĩnh viễn (theo các mục liệt kê trong Quy tắc bảo hiểm) do tai nạn thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi (đối với Người được bảo hiểm trên 75 tuổi: giới hạn 50% Số tiền bảo hiểm).'
-    },
-    {
-      num: '02',
-      title: 'Tử vong do nguyên nhân khác (trừ tai nạn)',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả toàn bộ Số tiền bảo hiểm ghi trên Hợp đồng / Giấy chứng nhận bảo hiểm khi Người được bảo hiểm tử vong do các nguyên nhân khác (trừ tai nạn) thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi (không áp dụng đối với Người được bảo hiểm trên 75 tuổi).'
-    },
-    {
-      num: '03',
-      title: 'Bảo hiểm Chi phí y tế',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả chi phí y tế cần thiết và hợp lý để điều trị thương tật do tai nạn và/hoặc ốm đau, bệnh tật xảy ra trong Chuyến đi. Mở rộng chi phí điều trị tiếp theo tại Việt Nam trong vòng 30 ngày kể từ ngày kết thúc Chuyến đi, với điều kiện việc điều trị này là hậu quả trực tiếp của ốm đau, bệnh tật hoặc thương tật thân thể do tai nạn xảy ra trong Chuyến đi và Người được bảo hiểm phải nhập viện trong vòng 24 giờ sau khi nhập cảnh trở về Việt Nam theo chỉ định của Bác sĩ (đối với Người được bảo hiểm trên 75 tuổi: giới hạn 50% Số tiền bảo hiểm).'
-    },
-    {
-      num: '04',
-      title: 'Trợ cấp nằm viện tại nước ngoài',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả trợ cấp cho mỗi ngày điều trị nội trú ở nước ngoài theo chỉ định của Bác sĩ (tối đa 15 ngày).'
-    },
-    {
-      num: '05',
-      title: 'Vận chuyển y tế cấp cứu',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Trong trường hợp Người được bảo hiểm bị ốm đau, bệnh tật hoặc thương tật thân thể do tai nạn xảy ra trong Chuyến đi, thuộc tình trạng khẩn cấp, Bảo hiểm PVI / Công ty cứu trợ sẽ thực hiện việc vận chuyển cấp cứu Người được bảo hiểm tới một bệnh viện gần nhất trong phạm vi lãnh thổ quy định trong Hợp đồng / Giấy chứng nhận bảo hiểm có phương tiện điều trị hợp lý.'
-    },
-    {
-      num: '06',
-      title: 'Hồi hương',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Trong trường hợp Bác sĩ điều trị và/hoặc Công ty cứu trợ đánh giá sức khỏe của Người được bảo hiểm trong tình trạng khẩn cấp, Bảo hiểm PVI / Công ty cứu trợ sẽ thu xếp hồi hương cho Người được bảo hiểm trở về nơi cư trú của Người được bảo hiểm tại Việt Nam.'
-    },
-    {
-      num: '07',
-      title: 'Chi phí mai táng và Hồi hương thi hài',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả chi phí mai táng và thu xếp vận chuyển thi hài về Việt Nam hoặc Quê hương nếu tử vong do tai nạn hoặc ốm đau, bệnh tật thuộc phạm vi bảo hiểm.'
-    },
-    {
-      num: '08',
-      title: 'Thăm bệnh nhân ở nước ngoài',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Thanh toán 01 vé vận chuyển khứ hồi hạng phổ thông cho 01 người thân sang thăm khi Người được bảo hiểm phải nằm viện điều trị nội trú trên 07 ngày liên tục do thương tật hoặc ốm đau, bệnh tật thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi, không thể vận chuyển cấp cứu/hồi hương và không có người trên 18 tuổi đi cùng.'
-    },
-    {
-      num: '09',
-      title: 'Đưa trẻ em hồi hương',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Chi trả chi phí ăn ở phát sinh và vận chuyển hồi hương (vé hạng phổ thông) cho trẻ em dưới 14 tuổi đi cùng nếu không còn người chăm sóc ở nước ngoài do Người được bảo hiểm phải nằm viện hoặc tử vong.'
-    }
-  ],
+  /* Bảng tóm tắt quyền lợi & Số tiền bảo hiểm (Bạc / Vàng / Kim cương) */
+  benefitPlans: ['Bạc', 'Vàng', 'Kim cương'],
 
-  extensions: [
+  benefitSchedule: [
     {
-      num: '01',
-      title: 'Bảo hiểm các hoạt động rủi ro cao',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Mở rộng cho thể thao chuyên nghiệp, thể thao mạo hiểm, hoạt động đua, khảo sát thám hiểm, hoạt động trên không và lặn có sử dụng bình dưỡng khí.'
+      group: 'I. Phạm vi bảo hiểm chính',
+      rows: [
+        {
+          title: '1. Bảo hiểm Tai nạn cá nhân',
+          note: 'Đối với NĐBH trên 75 tuổi: giới hạn 50% STBH của Quyền lợi I.1',
+          amounts: ['1.000.000.000 VNĐ', '2.000.000.000 VNĐ', '3.000.000.000 VNĐ']
+        },
+        {
+          title: '2. Tử vong do nguyên nhân khác (ngoài tai nạn)',
+          note: 'Quyền lợi này không áp dụng với NĐBH trên 75 tuổi',
+          amounts: ['100.000.000 VNĐ', '200.000.000 VNĐ', '300.000.000 VNĐ']
+        },
+        {
+          title: '3. Bảo hiểm Chi phí y tế',
+          note: 'Đối với NĐBH trên 75 tuổi: giới hạn 50% STBH các mục của Quyền lợi I.3',
+          amounts: ['1.000.000.000 VNĐ', '2.000.000.000 VNĐ', '3.000.000.000 VNĐ'],
+          subRows: [
+            {
+              label: 'Chi phí điều trị tiếp theo tại Việt Nam (bao gồm trong giới hạn Quyền lợi 3)',
+              amounts: ['50.000.000 VNĐ', '100.000.000 VNĐ', '150.000.000 VNĐ']
+            }
+          ]
+        },
+        {
+          title: '4. Trợ cấp nằm viện tại nước ngoài (tối đa 15 ngày)',
+          note: 'Trong trường hợp Người được bảo hiểm phải điều trị nội trú ở nước ngoài theo chỉ định của Bác sĩ do ốm đau, bệnh tật hoặc thương tật thân thể do tai nạn thuộc phạm vi bảo hiểm xảy ra trong Chuyến đi.',
+          amounts: ['1.000.000/ngày', '2.000.000/ngày', '3.000.000/ngày']
+        },
+        {
+          title: '5. Vận chuyển y tế cấp cứu',
+          note: 'Đối với NĐBH trên 75 tuổi: giới hạn 50% STBH của Quyền lợi I.5',
+          amounts: ['1.000.000.000 VNĐ', '2.000.000.000 VNĐ', '3.000.000.000 VNĐ']
+        },
+        {
+          title: '6. Hồi hương',
+          note: 'Đối với NĐBH trên 75 tuổi: giới hạn 50% STBH của Quyền lợi I.6',
+          amounts: ['1.000.000.000 VNĐ', '2.000.000.000 VNĐ', '3.000.000.000 VNĐ']
+        },
+        {
+          title: '7. Chi phí mai táng và Hồi hương thi hài',
+          note: 'Đối với NĐBH trên 75 tuổi: giới hạn 50% STBH của Quyền lợi I.7',
+          amounts: ['200.000.000 VNĐ', '400.000.000 VNĐ', '600.000.000 VNĐ']
+        },
+        {
+          title: '8. Thăm bệnh nhân ở nước ngoài',
+          note: 'Bảo hiểm PVI, thông qua Công ty cứu trợ sẽ thu xếp và thanh toán 01 vé vận chuyển khứ hồi hạng phổ thông cho 01 người thân sang thăm Người được bảo hiểm nếu Người được bảo hiểm phải nằm viện điều trị nội trú trên 7 ngày liên tục do thương tật, hoặc ốm đau, bệnh tật thuộc phạm vi bảo hiểm.',
+          amounts: ['50.000.000 VNĐ', '100.000.000 VNĐ', '150.000.000 VNĐ']
+        },
+        {
+          title: '9. Đưa trẻ em hồi hương',
+          note: 'Nếu trẻ em dưới 14 tuổi đi cùng với Người được bảo hiểm trong Chuyến đi không có người chăm sóc ở nước ngoài do Người được bảo hiểm bị thương tật, ốm đau bệnh tật phải nằm viện hoặc tử vong.',
+          amounts: ['50.000.000 VNĐ', '100.000.000 VNĐ', '150.000.000 VNĐ']
+        }
+      ]
     },
     {
-      num: '02',
-      title: 'Bảo hiểm ngộ độc',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Mở rộng trường hợp tử vong hoặc thương tật thân thể do ngộ độc thức ăn, đồ uống, hít phải hơi độc, khí độc, chất độc.'
-    },
-    {
-      num: '03',
-      title: 'Bảo hiểm dịch bệnh',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Mở rộng chi trả các chi phí y tế do dịch bệnh (được WHO và/hoặc cơ quan có thẩm quyền công bố) theo giới hạn trên Hợp đồng / Giấy chứng nhận bảo hiểm.'
-    },
-    {
-      num: '04',
-      title: 'Không tặc, hành hung, tấn công và khủng bố',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Mở rộng cho trường hợp tử vong hoặc thương tật thân thể do không tặc, hành hung, tấn công và khủng bố (với điều kiện không tham gia hay khiêu khích).'
-    },
-    {
-      num: '05',
-      title: 'Bảo hiểm rủi ro do chiến tranh',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Mở rộng cho trường hợp tử vong hoặc thương tật thân thể do chiến tranh, nội chiến tại Quốc gia nơi đến theo quyền lợi Hợp đồng / Giấy chứng nhận bảo hiểm.'
-    },
-    {
-      num: '06',
-      title: 'Bảo lãnh viện phí',
-      scope: 'roundtrip',
-      scopeLabel: 'Chỉ chuyến khứ hồi',
-      summary: 'Công ty cứu trợ (có ủy quyền của Bảo hiểm PVI) bảo lãnh và chi trả chi phí điều trị nội trú ở nước ngoài thuộc phạm vi bảo hiểm có chi phí dự kiến trên 2.500 USD.'
-    }
-  ],
-
-  supplementalBenefits: [
-    {
-      num: '01',
-      title: 'Rút ngắn hay hủy chuyến đi',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      scopeNote: 'Rút ngắn: Chỉ khứ hồi',
-      summary: 'Chi trả chi phí đi lại và/hoặc chỗ ở chưa sử dụng, không được hoàn lại khi hủy hoặc rút ngắn chuyến đi, hoặc chi phí đi lại tăng thêm do phải thay thế phương tiện vận chuyển khi rút ngắn chuyến đi vì các nguyên nhân thuộc phạm vi bảo hiểm. Quyền lợi hủy chuyến đi có hiệu lực từ ngày cấp đơn hoặc ngày thứ 60 trước ngày khởi hành đầu tiên, tùy thời điểm nào đến sau.'
-    },
-    {
-      num: '02',
-      title: 'Chuyến đi bị trì hoãn',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả cho mỗi 08 giờ liên tục bị trì hoãn hoặc hủy khởi hành do thời tiết xấu, bãi công, đình công, cướp phương tiện giao thông, lỗi máy móc hoặc kỹ thuật của phương tiện vận chuyển, hoàn toàn ngoài khả năng kiểm soát của Người được bảo hiểm và có xác nhận bằng văn bản của Hãng vận chuyển.'
-    },
-    {
-      num: '03',
-      title: 'Lỡ nối chuyến',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả cho mỗi 08 giờ liên tục bị trễ do lỡ phương tiện vận chuyển nối tiếp tại điểm chuyển tiếp vì phương tiện vận chuyển trước đó đến muộn và không thể thu xếp phương tiện vận chuyển nối tiếp khác. Không chi trả đồng thời quyền lợi Chuyến đi bị trì hoãn và Lỡ nối chuyến cho cùng một sự việc.'
-    },
-    {
-      num: '04',
-      title: 'Nhận hành lý chậm',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      scopeNote: 'Không áp dụng chiều về',
-      summary: 'Chi trả cho mỗi 08 giờ liên tục nhận hành lý ký gửi chậm do Hãng vận chuyển, tính từ thời điểm Người được bảo hiểm tới Nơi đến theo lịch trình, có xác nhận bằng văn bản của Hãng vận chuyển hoặc Công ty du lịch thu xếp chuyến đi theo quy định. Không áp dụng cho chuyến đi trở về nơi xuất phát và không chi trả đồng thời với quyền lợi Hành lý và vật dụng cá nhân mang theo cho cùng một sự kiện bảo hiểm.'
-    },
-    {
-      num: '05',
-      title: 'Hành lý và vật dụng cá nhân mang theo',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả khi hành lý và vật dụng cá nhân bị trộm cắp, hư hại do trộm cắp hoặc mất mát, thiệt hại thuộc trách nhiệm của Hãng vận chuyển trong khi Người được bảo hiểm đang đi trên phương tiện vận chuyển theo lịch trình. Tổn thất phải được trình báo trong vòng 24 giờ kể từ khi phát hiện. Không áp dụng khấu hao đối với món đồ mới sử dụng dưới 12 tháng. Giới hạn 3.000.000 đồng/món đồ.'
-    },
-    {
-      num: '06',
-      title: 'Mất giấy tờ tùy thân',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả chi phí cấp lại giấy tờ tùy thân bị mất do cướp, trộm cắp, dùng vũ lực, bạo lực hoặc đe dọa dùng bạo lực và các chi phí di chuyển, trú ngụ hợp lý, cần thiết để Người được bảo hiểm xin cấp lại giấy tờ. Tổn thất phải được trình báo với Công an hoặc cơ quan có thẩm quyền trong vòng 24 giờ kể từ khi xảy ra tổn thất và có biên bản xác nhận chính thức.'
-    },
-    {
-      num: '07',
-      title: 'Trách nhiệm cá nhân',
-      scope: 'both',
-      scopeLabel: 'Một chiều & Khứ hồi',
-      summary: 'Chi trả các chi phí pháp lý phát sinh do trách nhiệm pháp lý của Người được bảo hiểm đối với một bên thứ ba về tử vong, thương tật thân thể hoặc thiệt hại tài sản do tai nạn xảy ra trong Chuyến đi.'
+      group: 'II. Phạm vi bảo hiểm bổ sung',
+      rows: [
+        {
+          title: '1.1 Hủy chuyến đi',
+          note: 'Trường hợp vận chuyển bằng máy bay thì chi trả đến giá trị vé máy bay ban đầu, tối đa đến STBH của Quyền lợi II.1.1 và II.1.2.',
+          amounts: ['100.000.000 VNĐ', '200.000.000 VNĐ', '300.000.000 VNĐ']
+        },
+        {
+          title: '1.2 Rút ngắn chuyến đi',
+          note: 'Trường hợp vận chuyển bằng máy bay thì chi trả đến giá trị vé máy bay ban đầu, tối đa đến STBH của Quyền lợi II.1.1 và II.1.2.',
+          amounts: ['100.000.000 VNĐ', '200.000.000 VNĐ', '300.000.000 VNĐ']
+        },
+        {
+          title: '2. Chuyến đi bị trì hoãn',
+          note: '2.500.000 đồng cho mỗi 8 giờ liên tục bị trì hoãn',
+          amounts: ['10.000.000 VNĐ', '15.000.000 VNĐ', '20.000.000 VNĐ']
+        },
+        {
+          title: '3. Lỡ nối chuyến',
+          note: '2.500.000 đồng cho mỗi 8 giờ liên tục bị trì hoãn',
+          amounts: ['10.000.000 VNĐ', '15.000.000 VNĐ', '20.000.000 VNĐ']
+        },
+        {
+          title: '4. Nhận hành lý chậm',
+          note: '2.000.000 đồng cho mỗi 8 giờ liên tục đến chậm',
+          amounts: ['10.000.000 VNĐ', '12.000.000 VNĐ', '14.000.000 VNĐ']
+        },
+        {
+          title: '5. Hành lý và vật dụng cá nhân mang theo',
+          note: '3.000.000 đồng cho mỗi món đồ',
+          amounts: ['50.000.000 VNĐ', '100.000.000 VNĐ', '150.000.000 VNĐ']
+        },
+        {
+          title: '6. Mất giấy tờ tùy thân',
+          note: 'Trong trường hợp Người được bảo hiểm trong thời gian chuyến đi bị mất giấy tờ tùy thân do bị cướp, bị trộm cắp hoặc bị dùng vũ lực hoặc bạo lực hoặc đe dọa dùng bạo lực.',
+          amounts: ['50.000.000 VNĐ', '100.000.000 VNĐ', '150.000.000 VNĐ']
+        },
+        {
+          title: '7. Trách nhiệm cá nhân',
+          note: 'Bảo hiểm PVI sẽ chi trả cho Người được bảo hiểm theo giới hạn ghi trên Hợp đồng / Giấy chứng nhận bảo hiểm các chi phí pháp lý do phát sinh trách nhiệm pháp lý của Người được bảo hiểm đối với một bên thứ ba xảy ra trong Chuyến đi.',
+          amounts: ['500.000.000 VNĐ', '1.000.000.000 VNĐ', '1.500.000.000 VNĐ']
+        }
+      ]
     }
   ],
 
@@ -3974,7 +3969,7 @@ window.GOTRIP_DATA = {
       items: [
         {
           q: 'Ai đủ điều kiện tham gia Bảo hiểm du lịch quốc tế PVI GoTrip?',
-          a: 'Công dân Việt Nam hoặc người nước ngoài cư trú hợp pháp tại Việt Nam, có độ tuổi từ <strong>07 ngày tuổi trở lên</strong>, thực hiện chuyến đi theo lịch trình xuất phát từ Việt Nam ra nước ngoài (một chiều hoặc khứ hồi).<br>Lưu ý: đối với Người được bảo hiểm <strong>trên 75 tuổi</strong>, quyền lợi <strong>Bảo hiểm Tai nạn cá nhân</strong> và <strong>Bảo hiểm Chi phí y tế</strong> giới hạn <strong>50% Số tiền bảo hiểm</strong>, và không áp dụng quyền lợi Tử vong do nguyên nhân khác (trừ tai nạn).'
+          a: 'Công dân Việt Nam hoặc người nước ngoài cư trú hợp pháp tại Việt Nam, có độ tuổi từ <strong>07 ngày tuổi trở lên</strong>, thực hiện chuyến đi theo lịch trình xuất phát từ Việt Nam ra nước ngoài (một chiều hoặc khứ hồi).<br>Lưu ý: đối với Người được bảo hiểm <strong>trên 75 tuổi</strong>, các quyền lợi <strong>Tai nạn cá nhân (I.1)</strong>, <strong>Chi phí y tế (I.3)</strong>, <strong>Vận chuyển y tế cấp cứu (I.5)</strong>, <strong>Hồi hương (I.6)</strong> và <strong>Mai táng &amp; Hồi hương thi hài (I.7)</strong> giới hạn <strong>50% Số tiền bảo hiểm</strong>; quyền lợi <strong>Tử vong do nguyên nhân khác (ngoài tai nạn — I.2)</strong> không áp dụng.'
         },
         {
           q: 'Trẻ em dưới 12 tuổi đi du lịch nước ngoài có được tham gia không?',
@@ -4117,7 +4112,6 @@ window.GOTRIP_EMBEDDED_ASSETS = {"images":{"pviLogo":"data:image/png;base64,iVBO
 
   const state = {
     sectionId: 'tong-quan',
-    benefitTab: 'chinh',        // 'chinh' | 'mo-rong' | 'bo-sung'
     eligibilityTab: 'doi-tuong', // 'doi-tuong' | 'dinh-nghia' | 'hoan-phi'
     claimTab: 'cac-buoc',       // 'cac-buoc' | 'chung-tu'
     exclTab: 'chung',           // 'chung' | 'bo-sung'
@@ -4261,8 +4255,6 @@ window.GOTRIP_EMBEDDED_ASSETS = {"images":{"pviLogo":"data:image/png;base64,iVBO
 
   function getActiveSubtabKey(sectionId) {
     switch (sectionId) {
-      case 'quyen-loi':
-        return { prop: 'benefitTab', val: state.benefitTab };
       case 'doi-tuong':
         return { prop: 'eligibilityTab', val: state.eligibilityTab };
       case 'boi-thuong':
@@ -4409,36 +4401,72 @@ window.GOTRIP_EMBEDDED_ASSETS = {"images":{"pviLogo":"data:image/png;base64,iVBO
   }
 
   /* ========================================================================
-     Section 01 / 07: Quyền lợi bảo hiểm (SOB đơn giản, tinh gọn)
+     Section 01 / 07: Bảng quyền lợi bảo hiểm & Số tiền bảo hiểm (Bạc / Vàng / Kim cương)
      ======================================================================== */
-  function renderSobTable(items) {
+  function renderBenefitScheduleTable() {
+    const planHeaders = DATA.benefitPlans
+      .map((p) => `<th>${escapeHtml(p)}</th>`)
+      .join('');
+
+    const tbodyHtml = DATA.benefitSchedule
+      .map((section) => {
+        const groupRow = `
+          <tr class="sob-group-row">
+            <td colspan="4">${escapeHtml(section.group)}</td>
+          </tr>
+        `;
+        const itemRows = section.rows
+          .map((row) => {
+            const mainRow = `
+              <tr class="sob-item-row">
+                <td class="col-benefit">
+                  <div class="sob-benefit-title">${escapeHtml(row.title)}</div>
+                  ${row.note ? `<div class="sob-benefit-note">${escapeHtml(row.note)}</div>` : ''}
+                </td>
+                ${row.amounts
+                  .map(
+                    (amt, idx) =>
+                      `<td class="col-amount${idx === 2 ? ' is-diamond' : ''}">${escapeHtml(amt)}</td>`
+                  )
+                  .join('')}
+              </tr>
+            `;
+            const subRows = (row.subRows || [])
+              .map(
+                (sub) => `
+              <tr class="sob-sub-row">
+                <td class="col-benefit">${escapeHtml(sub.label)}</td>
+                ${sub.amounts
+                  .map(
+                    (amt, idx) =>
+                      `<td class="col-amount${idx === 2 ? ' is-diamond' : ''}">${escapeHtml(amt)}</td>`
+                  )
+                  .join('')}
+              </tr>
+            `
+              )
+              .join('');
+            return mainRow + subRows;
+          })
+          .join('');
+        return groupRow + itemRows;
+      })
+      .join('');
+
     return `
       <div class="sob-table-wrap">
         <table class="sob-table">
           <thead>
             <tr>
-              <th class="col-num">STT</th>
-              <th>Quyền lợi bảo hiểm</th>
-              <th>Tóm tắt phạm vi</th>
-              <th class="col-scope">Áp dụng</th>
+              <th rowspan="2" class="col-benefit">Gói bảo hiểm lựa chọn</th>
+              <th colspan="3">Số tiền bảo hiểm / người</th>
+            </tr>
+            <tr class="sob-tier-row">
+              ${planHeaders}
             </tr>
           </thead>
           <tbody>
-            ${items
-              .map(
-                (item) => `
-              <tr>
-                <td class="col-num"><span class="num-circle">${escapeHtml(item.num)}</span></td>
-                <td class="col-name"><strong>${escapeHtml(item.title)}</strong></td>
-                <td class="col-desc">${escapeHtml(item.summary)}</td>
-                <td class="col-scope">
-                  <span class="scope-tag${item.scope === 'roundtrip' ? ' is-roundtrip' : ''}">${escapeHtml(item.scopeLabel)}</span>
-                  ${item.scopeNote ? `<div class="scope-subnote">${escapeHtml(item.scopeNote)}</div>` : ''}
-                </td>
-              </tr>
-            `
-              )
-              .join('')}
+            ${tbodyHtml}
           </tbody>
         </table>
       </div>
@@ -4446,69 +4474,34 @@ window.GOTRIP_EMBEDDED_ASSETS = {"images":{"pviLogo":"data:image/png;base64,iVBO
   }
 
   function renderBenefits() {
-    const tabs = [
-      { id: 'chinh', label: '01 · Quyền lợi chính' },
-      { id: 'mo-rong', label: '02 · Điều khoản mở rộng' },
-      { id: 'bo-sung', label: '03 · Quyền lợi bổ sung' }
-    ];
-    const subtabsHtml = tabs
-      .map(
-        (t) =>
-          `<button type="button" class="subtab-btn${state.benefitTab === t.id ? ' is-active' : ''}" role="tab" aria-selected="${state.benefitTab === t.id}" data-subtab="benefitTab" data-val="${t.id}">${escapeHtml(t.label)}</button>`
-      )
-      .join('');
-
-    const pdfFooter = `
+    const bodyHtml = `
+      <p class="section-lead">
+        Số tiền bảo hiểm cho từng quyền lợi được áp dụng khác nhau tùy theo gói bảo hiểm (<strong>Bạc</strong>, <strong>Vàng</strong>, <strong>Kim cương</strong>) Quý khách lựa chọn, bảo hiểm bởi <strong>Bảo hiểm PVI</strong> theo Quyết định số 491/QĐ-PVIBH ngày 27/06/2025.
+      </p>
+      <div class="kpi-grid">
+        ${DATA.benefitKpis
+          .map(
+            (k) => `
+          <div class="kpi-card${k.featured ? ' is-featured' : ''}">
+            <div class="kpi-eyebrow">
+              <span class="kpi-icon-wrap">${icon(k.icon, 16, 1.9)}</span>
+              <span>${escapeHtml(k.eyebrow)}</span>
+            </div>
+            <div class="kpi-value">${escapeHtml(k.value)}</div>
+            <div class="kpi-sub">${escapeHtml(k.sub)}</div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+      <div class="section-subhead"><span>Bảng quyền lợi bảo hiểm Du lịch quốc tế</span></div>
+      ${renderBenefitScheduleTable()}
       <div class="section-footnote">
-        <strong>Đối chiếu chi tiết:</strong> Số tiền bảo hiểm, giới hạn chi trả và điều kiện cụ thể từng quyền lợi được quy định tại <strong>Bảng quyền lợi bảo hiểm</strong> đính kèm Hợp đồng / Giấy chứng nhận bảo hiểm và <a href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Quy tắc bảo hiểm PVI GoTrip (PDF)</a>.
+        <strong>Đối chiếu chi tiết:</strong> Điều kiện, điều khoản cụ thể và các điểm loại trừ của từng quyền lợi được quy định đầy đủ tại <a href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Quy tắc bảo hiểm PVI GoTrip (PDF)</a>.
       </div>
     `;
 
-    let bodyHtml = '';
-    if (state.benefitTab === 'chinh') {
-      bodyHtml = `
-        <p class="section-lead">
-          Tóm tắt quyền lợi áp dụng cho chuyến đi <strong>một chiều</strong> hoặc <strong>khứ hồi</strong> xuất phát từ Việt Nam ra nước ngoài theo lịch trình, phân phối qua Hồng Ngọc Hà Travel và bảo hiểm bởi <strong>Bảo hiểm PVI</strong> theo Quyết định số 491/QĐ-PVIBH ngày 27/06/2025.
-        </p>
-        <div class="kpi-grid">
-          ${DATA.benefitKpis
-            .map(
-              (k) => `
-            <div class="kpi-card${k.featured ? ' is-featured' : ''}">
-              <div class="kpi-eyebrow">
-                <span class="kpi-icon-wrap">${icon(k.icon, 16, 1.9)}</span>
-                <span>${escapeHtml(k.eyebrow)}</span>
-              </div>
-              <div class="kpi-value">${escapeHtml(k.value)}</div>
-              <div class="kpi-sub">${escapeHtml(k.sub)}</div>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-        <div class="section-subhead"><span>Tóm tắt quyền lợi bảo hiểm chính</span></div>
-        ${renderSobTable(DATA.mainBenefits)}
-        ${pdfFooter}
-      `;
-    } else if (state.benefitTab === 'mo-rong') {
-      bodyHtml = `
-        <p class="section-lead">
-          Trên cơ sở tuân thủ Quy tắc bảo hiểm và đóng phí theo Hợp đồng bảo hiểm, Quý khách có thể tham gia mở rộng thêm các điều khoản sau:
-        </p>
-        ${renderSobTable(DATA.extensions)}
-        ${pdfFooter}
-      `;
-    } else {
-      bodyHtml = `
-        <p class="section-lead">
-          Khi đã tham gia Phạm vi bảo hiểm chính và đóng phí bổ sung, Quý khách được bảo vệ thêm các quyền lợi về chuyến đi, hành lý, giấy tờ và trách nhiệm cá nhân:
-        </p>
-        ${renderSobTable(DATA.supplementalBenefits)}
-        ${pdfFooter}
-      `;
-    }
-
-    return { subtabsHtml, bodyHtml };
+    return { subtabsHtml: '', bodyHtml };
   }
 
   /* ========================================================================
