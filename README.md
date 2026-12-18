@@ -1,21 +1,27 @@
-# Bảo hiểm du lịch quốc tế PVI GoTrip
+# Bảo hiểm du lịch quốc tế PVI GoTrip (Standalone HTML)
 
-Trang giới thiệu sản phẩm **Bảo hiểm du lịch quốc tế PVI GoTrip** (ban hành kèm Quyết định số **491/QĐ-PVIBH ngày 27/06/2025** của Tổng giám đốc Tổng công ty Bảo hiểm PVI, phân phối qua Hồng Ngọc Hà Travel).
+Trang giới thiệu sản phẩm **Bảo hiểm du lịch quốc tế PVI GoTrip** (Tổng công ty Bảo hiểm PVI — Quyết định số `491/QĐ-PVIBH` ngày `27/06/2025`, phân phối qua Hồng Ngọc Hà Travel) được đóng gói hoàn chỉnh thành **một tệp HTML duy nhất** (`index.html`).
 
 ## Cấu trúc dự án
 
-- `index.html`, `styles.css`, `data.js`, `app.js` — Trang giới thiệu sản phẩm PVI GoTrip (8 mục: Tổng quan + `01 / 07` đến `07 / 07`, bao gồm tóm tắt quyền lợi SOB tinh gọn, quy trình bồi thường hồ sơ offline, 48 định nghĩa có tìm kiếm, 19 điểm loại trừ chung & loại trừ bổ sung, xác nhận tham gia bảo hiểm, hỏi đáp và thông tin liên hệ).
-- `assets/` — Logo chính thức trích từ Quy tắc Bảo hiểm PVI (`pvi-logo.png`, `hnh-logo.png`), ảnh máy bay dự phòng (`plane.svg`) và file Quy tắc bảo hiểm (`Quy-tac-bao-hiem-PVI-GoTrip.pdf`).
+```text
+pvi-gotrip/
+├── index.html   # Tệp HTML standalone duy nhất (đã nhúng toàn bộ CSS, JS, logo, biểu mẫu & Quy tắc PDF)
+└── README.md
+```
 
-## Cấu hình nhanh trong `data.js`
+## Tài nguyên đã nhúng sẵn trong `index.html`
 
-Mở `data.js` và chỉnh đối tượng `window.GOTRIP_CONFIG` ở đầu file khi cần cập nhật:
-- `hnhPrivacyUrl` — Đường dẫn Chính sách bảo mật khách hàng của Hồng Ngọc Hà Travel (tự động gắn link vào mục `05 / 07 · Xác nhận khi tham gia bảo hiểm`).
-- `hotlines`, `policyEmail`, `claimEmail` — Thông tin tổng đài và email hỗ trợ.
+- Toàn bộ giao diện CSS, logic tương tác Vanilla JS (7 tab chính, tìm kiếm 48 định nghĩa, checklist 15 chứng từ, accordion Hỏi đáp).
+- Logo chính thức **Bảo hiểm PVI** (`pvi-logo.png`), **Hồng Ngọc Hà Travel** (`hnh-logo.png`), đồ họa máy bay (`plane.svg`) và favicon SVG.
+- **04 tệp tài liệu tải trực tiếp** (tự động giải mã sang Blob khi bấm tải, hoạt động cả online lẫn offline):
+  1. `Quy-tac-bao-hiem-PVI-GoTrip.pdf` — Quy tắc bảo hiểm du lịch quốc tế PVI GoTrip.
+  2. `Giay-yeu-cau-tra-tien-bao-hiem-VN.docx` — Giấy yêu cầu trả tiền bảo hiểm (Tiếng Việt).
+  3. `Claim-Form-EN.docx` — Claim Form (Tiếng Anh).
+  4. `Bien-ban-tuong-trinh-tai-nan.docx` — Biên bản / Bản tường trình tai nạn (Song ngữ Việt–Anh).
 
-## Triển khai trên Vercel
+## Cách sử dụng
 
-Đây là dự án static thuần (không cần bước build):
-1. Import repository `migi0410/pvi_gotrip` trên Vercel.
-2. Giữ nguyên **Framework Preset: Other**, **Build Command:** để trống, **Output Directory:** để trống.
-3. Nhấn **Deploy**.
+- **Mở trực tiếp:** Nhấp đúp `index.html` trên bất kỳ trình duyệt nào (không cần cài đặt hay chạy server).
+- **Triển khai web tĩnh:** Đẩy trực tiếp `index.html` lên Vercel, Netlify, GitHub Pages hoặc CMS doanh nghiệp.
+- **Chỉnh sửa cấu hình liên hệ / chính sách bảo mật:** Tìm khối `window.GOTRIP_CONFIG` trong `<script id="gotrip-data">` bên trong `index.html`.
