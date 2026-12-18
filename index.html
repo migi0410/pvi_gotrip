@@ -3726,33 +3726,6 @@ window.GOTRIP_DATA = {
     }
   ],
 
-  generalClauses: [
-    {
-      title: 'Bảo hiểm khác',
-      body: 'Nếu tại thời điểm xảy ra sự kiện bảo hiểm, Người được bảo hiểm có chương trình bảo hiểm khác cùng hiệu lực chi trả cho cùng chi phí và tổn thất, Người được bảo hiểm có quyền yêu cầu bồi thường ở bất kỳ chương trình nào. Nếu đã được thanh toán một phần, Bảo hiểm PVI chỉ chi trả các khoản chưa được thanh toán. Quy định này không áp dụng đối với quyền lợi Tử vong / Thương tật chi trả theo tỷ lệ / Trợ cấp.'
-    },
-    {
-      title: 'Nguyên tắc thế quyền',
-      body: 'Khi Bảo hiểm PVI đã thanh toán bồi thường các thiệt hại về vật chất, Bảo hiểm PVI được thế quyền Người được bảo hiểm để nhận quyền bồi hoàn hoặc bồi thường từ bên thứ ba, và các khoản đòi lại được thuộc sở hữu của Bảo hiểm PVI.'
-    },
-    {
-      title: 'Kiểm tra và xác minh y tế',
-      body: 'Bảo hiểm PVI có quyền chỉ định chuyên gia y khoa / giám định y khoa kiểm tra sức khỏe và thông tin liên quan đến khiếu nại bất cứ lúc nào; có quyền yêu cầu khám nghiệm tử thi khi xảy ra tử vong nếu không vi phạm pháp luật hoặc ảnh hưởng tín ngưỡng, thuần phong mỹ tục. Chi phí này do Bảo hiểm PVI chi trả.'
-    },
-    {
-      title: 'Nguyên tắc trung thực',
-      body: 'Người được bảo hiểm (hoặc người đại diện nếu dưới 18 tuổi) có trách nhiệm kê khai đầy đủ, trung thực mọi thông tin liên quan khi tham gia và khi yêu cầu chi trả. Bảo hiểm PVI có quyền đình chỉ hợp đồng (thu phí đến thời điểm đình chỉ) và/hoặc từ chối chi trả tùy mức độ vi phạm nếu cung cấp thông tin sai sự thật.'
-    },
-    {
-      title: 'Quyền & nghĩa vụ của Bảo hiểm PVI',
-      body: 'Bảo hiểm PVI có quyền thu phí, yêu cầu cung cấp thông tin trung thực, đơn phương đình chỉ hợp đồng, từ chối chi trả khi không thuộc phạm vi/thuộc loại trừ, và yêu cầu áp dụng biện pháp đề phòng hạn chế tổn thất. Bảo hiểm PVI có nghĩa vụ giải thích điều kiện điều khoản, cấp HĐ/GCNBH ngay sau giao kết, trả tiền bảo hiểm kịp thời, giải thích bằng văn bản nếu từ chối, và phối hợp giải quyết yêu cầu của bên thứ ba.'
-    },
-    {
-      title: 'Quyền & nghĩa vụ của Bên mua bảo hiểm',
-      body: 'Bên mua bảo hiểm có quyền yêu cầu Bảo hiểm PVI giải thích điều khoản và cấp HĐ/GCNBH, đơn phương đình chỉ hợp đồng, yêu cầu Bảo hiểm PVI chi trả theo thỏa thuận khi xảy ra sự kiện bảo hiểm. Nghĩa vụ gồm đóng phí đầy đủ đúng hạn, kê khai trung thực, thông báo trường hợp làm tăng rủi ro, thông báo khi xảy ra sự kiện bảo hiểm và áp dụng biện pháp hạn chế tổn thất.'
-    }
-  ],
-
   definitions: [
     ['01', 'user', 'Người được bảo hiểm', 'Là cá nhân có tên trong Hợp đồng/ Giấy chứng nhận bảo hiểm, đáp ứng điều kiện tham gia bảo hiểm nêu tại Mục 1, Phần II Quy tắc bảo hiểm này, được hưởng quyền lợi theo Hợp đồng/ Giấy chứng nhận bảo hiểm. Người được bảo hiểm có thể đồng thời là người thụ hưởng.'],
     ['02', 'file-check', 'Bên mua bảo hiểm / Chủ Hợp đồng bảo hiểm', 'Là tổ chức thành lập và hoạt động hợp pháp tại Việt Nam hoặc cá nhân từ đủ 18 tuổi trở lên đang cư trú tại Việt Nam, có năng lực hành vi dân sự đầy đủ, ký kết Hợp đồng bảo hiểm với Bảo hiểm PVI và đóng phí bảo hiểm. Bên mua bảo hiểm có quyền lợi có thể được bảo hiểm từ Người được bảo hiểm và có thể đồng thời là Người được bảo hiểm hoặc người thụ hưởng.'],
@@ -4582,7 +4555,7 @@ window.GOTRIP_EMBEDDED_ASSETS = {"images":{"pviLogo":"data:image/png;base64,iVBO
     const tabs = [
       { id: 'doi-tuong', label: '01 · Đối tượng & thời hạn' },
       { id: 'dinh-nghia', label: '02 · Định nghĩa chính (48)' },
-      { id: 'hoan-phi', label: '03 · Hoàn phí & điều kiện chung' }
+      { id: 'hoan-phi', label: '03 · Hoàn phí bảo hiểm' }
     ];
     const subtabsHtml = tabs
       .map(
@@ -4637,18 +4610,8 @@ window.GOTRIP_EMBEDDED_ASSETS = {"images":{"pviLogo":"data:image/png;base64,iVBO
             )
             .join('')}
         </div>
-        <div class="section-subhead"><span>Các điều kiện chung khác</span></div>
-        <div class="clauses-grid">
-          ${DATA.generalClauses
-            .map(
-              (c) => `
-            <article class="clause-card">
-              <h3>${escapeHtml(c.title)}</h3>
-              <p>${escapeHtml(c.body)}</p>
-            </article>
-          `
-            )
-            .join('')}
+        <div class="section-footnote">
+          <strong>Lưu ý:</strong> Các điều kiện chung khác về hợp đồng bảo hiểm được quy định đầy đủ tại <a href="${escapeHtml(CONFIG.pdfUrl)}" download="${escapeHtml(CONFIG.pdfFileName)}">Quy tắc bảo hiểm PVI GoTrip (PDF)</a>.
         </div>
       `;
     }
