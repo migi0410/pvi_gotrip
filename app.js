@@ -597,7 +597,7 @@
                 <a class="offline-contact-pill" href="mailto:${escapeHtml(CONFIG.claimEmail)}">${icon('mail', 14, 2)}<span>${escapeHtml(CONFIG.claimEmail)}</span></a>
               </div>
               <div class="claim-files-wrap">
-                <div class="claim-files-label">Biểu mẫu &amp; hướng dẫn tải trực tiếp</div>
+                <div class="claim-files-label">Biểu mẫu tải trực tiếp</div>
                 <div class="claim-files-list">
                   ${CONFIG.claimFiles
                     .map(
@@ -866,7 +866,7 @@
               <a href="mailto:${escapeHtml(CONFIG.claimEmail)}">${escapeHtml(CONFIG.claimEmail)}</a>
             </div>
             <div class="contact-downloads">
-              <div class="contact-downloads-label">Tải biểu mẫu &amp; hướng dẫn:</div>
+              <div class="contact-downloads-label">Tải biểu mẫu yêu cầu bồi thường:</div>
               <div class="contact-downloads-row">
                 ${CONFIG.claimFiles
                   .map(

@@ -14,7 +14,7 @@ window.GOTRIP_CONFIG = {
   // Điền đường dẫn Chính sách bảo mật khách hàng của Hồng Ngọc Hà Travel khi có
   hnhPrivacyUrl: '',
 
-  // Các biểu mẫu & hướng dẫn bồi thường đính kèm trực tiếp (không dẫn link ngoài)
+  // Các biểu mẫu bồi thường đính kèm trực tiếp (không dẫn link ngoài)
   claimFiles: [
     {
       label: 'Giấy yêu cầu trả tiền bảo hiểm (Tiếng Việt)',
@@ -36,13 +36,6 @@ window.GOTRIP_CONFIG = {
       ext: 'DOCX',
       url: './assets/Bien-ban-tuong-trinh-tai-nan.docx',
       fileName: 'Bien-ban-tuong-trinh-tai-nan.docx'
-    },
-    {
-      label: 'Hướng dẫn quy trình & khai báo hồ sơ',
-      shortLabel: 'Hướng dẫn thủ tục',
-      ext: 'PDF',
-      url: './assets/Huong-dan-thu-tuc-boi-thuong.pdf',
-      fileName: 'Huong-dan-thu-tuc-boi-thuong.pdf'
     }
   ],
 
@@ -709,7 +702,7 @@ window.GOTRIP_DATA = {
         },
         {
           q: 'Tôi tải mẫu Giấy yêu cầu trả tiền bảo hiểm và Bản tường trình tai nạn ở đâu?',
-          a: 'Quý khách có thể tải trực tiếp các biểu mẫu và tài liệu hướng dẫn của Bảo hiểm PVI tại đây (hoặc trong mục <strong>Quy trình bồi thường</strong>):<br>• <a href="./assets/Giay-yeu-cau-tra-tien-bao-hiem-VN.docx" download="Giay-yeu-cau-tra-tien-bao-hiem-VN.docx">Giấy yêu cầu trả tiền bảo hiểm — Tiếng Việt (.docx)</a><br>• <a href="./assets/Claim-Form-EN.docx" download="Claim-Form-EN.docx">Claim Form — Giấy yêu cầu trả tiền bảo hiểm Tiếng Anh (.docx)</a><br>• <a href="./assets/Bien-ban-tuong-trinh-tai-nan.docx" download="Bien-ban-tuong-trinh-tai-nan.docx">Biên bản / Bản tường trình tai nạn — Song ngữ Việt–Anh (.docx)</a><br>• <a href="./assets/Huong-dan-thu-tuc-boi-thuong.pdf" download="Huong-dan-thu-tuc-boi-thuong.pdf">Hướng dẫn quy trình &amp; khai báo hồ sơ bồi thường (.pdf)</a><br>Nếu cần hỗ trợ thêm, Quý khách vui lòng liên hệ tổng đài <strong>091 548 2898</strong> / <strong>028 3824 6421</strong> hoặc email <a href="mailto:claim.vn@iglooinsure.com">claim.vn@iglooinsure.com</a>.'
+          a: 'Quý khách có thể tải trực tiếp các biểu mẫu của Bảo hiểm PVI tại đây (hoặc trong mục <strong>Quy trình bồi thường</strong>):<br>• <a href="./assets/Giay-yeu-cau-tra-tien-bao-hiem-VN.docx" download="Giay-yeu-cau-tra-tien-bao-hiem-VN.docx">Giấy yêu cầu trả tiền bảo hiểm — Tiếng Việt (.docx)</a><br>• <a href="./assets/Claim-Form-EN.docx" download="Claim-Form-EN.docx">Claim Form — Giấy yêu cầu trả tiền bảo hiểm Tiếng Anh (.docx)</a><br>• <a href="./assets/Bien-ban-tuong-trinh-tai-nan.docx" download="Bien-ban-tuong-trinh-tai-nan.docx">Biên bản / Bản tường trình tai nạn — Song ngữ Việt–Anh (.docx)</a><br>Nếu cần hỗ trợ thêm, Quý khách vui lòng liên hệ tổng đài <strong>091 548 2898</strong> / <strong>028 3824 6421</strong> hoặc email <a href="mailto:claim.vn@iglooinsure.com">claim.vn@iglooinsure.com</a>.'
         },
         {
           q: 'Bảo hiểm PVI giải quyết và chi trả tiền bảo hiểm trong bao lâu?',
